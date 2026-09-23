@@ -34,12 +34,7 @@ module com.jwebmp.plugins.agcharts {
     exports com.jwebmp.plugins.agcharts.options.initialstate;
     exports com.jwebmp.plugins.agcharts.options.misc;
 
-    requires com.jwebmp.client;
-    requires com.jwebmp.core;
     requires com.jwebmp.core.angular;
-    requires com.guicedee.guicedinjection;
-    requires com.fasterxml.jackson.annotation;
-    requires com.jwebmp.core.base.angular.client;
 
     provides IPageConfigurator with AgChartsPageConfigurator;
     provides IGuiceScanModuleInclusions with AgChartsInclusionsModule;
