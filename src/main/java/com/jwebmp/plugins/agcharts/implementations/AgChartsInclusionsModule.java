@@ -9,11 +9,9 @@ import java.util.Set;
 /**
  * Module inclusions for AG Charts
  */
-public class AgChartsInclusionsModule implements IGuiceScanModuleInclusions<AgChartsInclusionsModule>
-{
+public class AgChartsInclusionsModule implements IGuiceScanModuleInclusions<AgChartsInclusionsModule> {
     @Override
-    public @NotNull Set<String> includeModules()
-    {
+    public @NotNull Set<String> includeModules() {
         Set<String> strings = new HashSet<>();
         strings.add("com.jwebmp.plugins.agcharts");
         return strings;

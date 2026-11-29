@@ -19,17 +19,14 @@ class ThemeOverridesPieLabelsTest {
                 .setFontFamily("Arial")
                 .setColor("#333333");
 
-        AgChartThemeSeriesOverride<?> seriesOverride = new AgChartThemeSeriesOverride<>()
-                .setCalloutLabel(calloutLabel);
+        AgChartThemeSeriesOverride<?> seriesOverride = new AgChartThemeSeriesOverride<>().setCalloutLabel(calloutLabel);
 
-        AgChartThemeOverrides<?> overrides = new AgChartThemeOverrides<>()
-                .setPie(new AgChartThemeSeriesGroupOverride<>().setSeries(seriesOverride));
+        AgChartThemeOverrides<?> overrides =
+                new AgChartThemeOverrides<>().setPie(new AgChartThemeSeriesGroupOverride<>().setSeries(seriesOverride));
 
         AgChartTheme<?> theme = new AgChartTheme<>().setOverrides(overrides);
 
-        AgChartOptions<?> options = new AgChartOptions<>()
-                .setHeight(100)
-                .setTheme(theme);
+        AgChartOptions<?> options = new AgChartOptions<>().setHeight(100).setTheme(theme);
 
         String json = options.toJson();
         System.out.println("[DEBUG_LOG] Pie overrides serialized options: " + json);

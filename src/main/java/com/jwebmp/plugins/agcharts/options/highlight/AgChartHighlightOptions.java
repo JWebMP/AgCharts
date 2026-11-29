@@ -5,21 +5,21 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
 /**
  * Chart-level highlight options for AG Charts 12.2.0.
- * 
+ *
  * Controls the appearance of highlighted/unhighlighted items and series across the entire chart.
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgChartHighlightOptions<J extends AgChartHighlightOptions<J>> extends JavaScriptPart<J> {
     /** Styles applied to highlighted items. */
     private AgChartHighlightStyleOptions<?> highlightedItem;
-    
+
     /** Styles applied to non-highlighted items within a highlighted series. */
     private AgChartHighlightStyleOptions<?> unhighlightedItem;
-    
+
     /** Styles applied to the series containing the highlighted item. */
     private AgChartHighlightStyleOptions<?> highlightedSeries;
-    
+
     /** Styles applied to series not containing the highlighted item. */
     private AgChartHighlightStyleOptions<?> unhighlightedSeries;
 
@@ -57,7 +57,8 @@ public class AgChartHighlightOptions<J extends AgChartHighlightOptions<J>> exten
         return unhighlightedSeries;
     }
 
-    public @org.jspecify.annotations.NonNull J setUnhighlightedSeries(AgChartHighlightStyleOptions<?> unhighlightedSeries) {
+    public @org.jspecify.annotations.NonNull J setUnhighlightedSeries(
+            AgChartHighlightStyleOptions<?> unhighlightedSeries) {
         this.unhighlightedSeries = unhighlightedSeries;
         return (J) this;
     }

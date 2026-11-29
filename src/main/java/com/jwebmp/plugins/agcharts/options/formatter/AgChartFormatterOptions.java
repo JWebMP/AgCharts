@@ -6,17 +6,17 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
 /**
  * Chart-level formatter configuration for AG Charts 12.2.0.
- * 
+ *
  * Modern replacement for deprecated formatter options. Provides global value formatting
  * for numbers, dates, and other data types across the chart.
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgChartFormatterOptions<J extends AgChartFormatterOptions<J>> extends JavaScriptPart<J> {
     /** Global formatter function (raw JavaScript). */
     @JsonRawValue
     private String format;
-    
+
     /** Enable/disable formatting. */
     private Boolean enabled;
 

@@ -25,17 +25,17 @@ class RequestedOptionsJsonTest {
     void testRequestedJsonShape() {
         // Theme overrides: bar.series.label
         AgChartThemeSeriesOverride<?> seriesOverride = new AgChartThemeSeriesOverride<>()
-                .setLabel(new AgSeriesLabelOptions<>()
-                        .setEnabled(true)
-                        .setFontWeight("bold")
-                        .setFontFamily("labelFont") // will serialize as string; retained support
-                        .setColor("labelColor")      // will serialize as string; retained support
-                );
+                .setLabel(
+                        new AgSeriesLabelOptions<>()
+                                .setEnabled(true)
+                                .setFontWeight("bold")
+                                .setFontFamily("labelFont") // will serialize as string; retained support
+                                .setColor("labelColor") // will serialize as string; retained support
+                        );
 
         AgChartTheme<?> theme = new AgChartTheme<>()
                 .setOverrides(new AgChartThemeOverrides<>()
-                        .setBar(new AgChartThemeSeriesGroupOverride<>().setSeries(seriesOverride))
-                );
+                        .setBar(new AgChartThemeSeriesGroupOverride<>().setSeries(seriesOverride)));
 
         // Series 1: Intake
         AgBarSeriesOptions<?> intake = new AgBarSeriesOptions<>()
@@ -49,21 +49,24 @@ class RequestedOptionsJsonTest {
                 // Raw ternary expression for strokeWidth
                 .setStrokeWidthRaw("currentStatus === 'success' ? 2 : 1")
                 // Per-datum styler (uses raw variables)
-                .setItemStyler("(params) => ({ fill: intakeFill, stroke: intakeStroke, strokeWidth: currentStatus === 'success' ? 2 : 1 })")
+                .setItemStyler(
+                        "(params) => ({ fill: intakeFill, stroke: intakeStroke, strokeWidth: currentStatus === 'success' ? 2 : 1 })")
                 // Labels with placement and raw formatter
-                .setLabel(new AgBarSeriesLabelOptions<>()
-                        .setEnabled(true)
-                        .setColor("labelColor")
-                        .setFontFamily("labelFont")
-                        .setPlacement("inside-center")
-                        .setFontSize(20)
-                        .setFontWeight("bold")
-                        .setFormatter("(p) => p.datum.intakePct > 5 ? p.datum.intake.toFixed(1) + 'kg (' + p.datum.intakePct.toFixed(0) + '%)' : ''")
-                )
+                .setLabel(
+                        new AgBarSeriesLabelOptions<>()
+                                .setEnabled(true)
+                                .setColor("labelColor")
+                                .setFontFamily("labelFont")
+                                .setPlacement("inside-center")
+                                .setFontSize(20)
+                                .setFontWeight("bold")
+                                .setFormatter(
+                                        "(p) => p.datum.intakePct > 5 ? p.datum.intake.toFixed(1) + 'kg (' + p.datum.intakePct.toFixed(0) + '%)' : ''"))
                 // Tooltip with raw renderer
-                .setTooltip(new AgSeriesTooltipOptions<>()
-                        .setRenderer("(p) => ({ title: 'Intake', content: 'Weight: ' + formatKg(p.datum.intake) + '<br/>Share: ' + formatPct(p.datum.intakePct) })")
-                );
+                .setTooltip(
+                        new AgSeriesTooltipOptions<>()
+                                .setRenderer(
+                                        "(p) => ({ title: 'Intake', content: 'Weight: ' + formatKg(p.datum.intake) + '<br/>Share: ' + formatPct(p.datum.intakePct) })"));
 
         // Series 2: Packout
         AgBarSeriesOptions<?> packout = new AgBarSeriesOptions<>()
@@ -75,19 +78,22 @@ class RequestedOptionsJsonTest {
                 .setYName("packoutLabel + ' Kg'") // retained as string; JS concat would be raw in Angular layer
                 .setStroke("packoutStroke")
                 .setStrokeWidthRaw("currentStatus === 'success' ? 2 : 1")
-                .setItemStyler("(params) => ({ fill: packoutFill, stroke: packoutStroke, strokeWidth: currentStatus === 'success' ? 2 : 1 })")
-                .setLabel(new AgBarSeriesLabelOptions<>()
-                        .setEnabled(true)
-                        .setColor("labelColor")
-                        .setFontFamily("labelFont")
-                        .setPlacement("inside-center")
-                        .setFontSize(14)
-                        .setFontWeight("bold")
-                        .setFormatter("(p) => p.datum.packoutPct > 5 ? p.datum.packout.toFixed(1) + 'kg (' + p.datum.packoutPct.toFixed(0) + '%)' : ''")
-                )
-                .setTooltip(new AgSeriesTooltipOptions<>()
-                        .setRenderer("(p) => ({ title: packoutLabel, content: 'Weight: ' + formatKg(p.datum.packout) + '<br/>Share: ' + formatPct(p.datum.packoutPct) })")
-                );
+                .setItemStyler(
+                        "(params) => ({ fill: packoutFill, stroke: packoutStroke, strokeWidth: currentStatus === 'success' ? 2 : 1 })")
+                .setLabel(
+                        new AgBarSeriesLabelOptions<>()
+                                .setEnabled(true)
+                                .setColor("labelColor")
+                                .setFontFamily("labelFont")
+                                .setPlacement("inside-center")
+                                .setFontSize(14)
+                                .setFontWeight("bold")
+                                .setFormatter(
+                                        "(p) => p.datum.packoutPct > 5 ? p.datum.packout.toFixed(1) + 'kg (' + p.datum.packoutPct.toFixed(0) + '%)' : ''"))
+                .setTooltip(
+                        new AgSeriesTooltipOptions<>()
+                                .setRenderer(
+                                        "(p) => ({ title: packoutLabel, content: 'Weight: ' + formatKg(p.datum.packout) + '<br/>Share: ' + formatPct(p.datum.packoutPct) })"));
 
         // Axes as object form (v13)
         AgNumberAxisOptions<?> x = new AgNumberAxisOptions<>()
@@ -104,7 +110,8 @@ class RequestedOptionsJsonTest {
 
         AgChartOptions<?> options = new AgChartOptions<>()
                 .setHeight(100)
-                .setPadding(new AgPadding<>().setTop(10).setBottom(10).setLeft(10).setRight(10))
+                .setPadding(
+                        new AgPadding<>().setTop(10).setBottom(10).setLeft(10).setRight(10))
                 .setBackground(new AgChartBackground<>().setFill("transparent"))
                 .setLegend(new AgChartLegendOptions<>().setEnabled(false))
                 .setTheme(theme)

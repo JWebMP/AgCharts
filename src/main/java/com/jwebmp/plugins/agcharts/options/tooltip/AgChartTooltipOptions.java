@@ -6,7 +6,7 @@ import com.jwebmp.plugins.agcharts.options.axes.AgAxisLabelWrapping;
 
 /**
  * Chart-level tooltip options. Used unless overridden by series-level options.
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgChartTooltipOptions<J extends AgChartTooltipOptions<J>> extends JavaScriptPart<J> {
@@ -29,30 +29,80 @@ public class AgChartTooltipOptions<J extends AgChartTooltipOptions<J>> extends J
     /** Text wrapping strategy for tooltip content. */
     private AgAxisLabelWrapping wrapping; // reuse general wrapping enum values
 
-    public Boolean getEnabled() { return enabled; }
-    public @org.jspecify.annotations.NonNull J setEnabled(Boolean enabled) { this.enabled = enabled; return (J) this; }
+    public Boolean getEnabled() {
+        return enabled;
+    }
 
-    public AgTooltipMode getMode() { return mode; }
-    public @org.jspecify.annotations.NonNull J setMode(AgTooltipMode mode) { this.mode = mode; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setEnabled(Boolean enabled) {
+        this.enabled = enabled;
+        return (J) this;
+    }
 
-    public Boolean getShowArrow() { return showArrow; }
-    public @org.jspecify.annotations.NonNull J setShowArrow(Boolean showArrow) { this.showArrow = showArrow; return (J) this; }
+    public AgTooltipMode getMode() {
+        return mode;
+    }
 
-    public Object getRange() { return range; }
+    public @org.jspecify.annotations.NonNull J setMode(AgTooltipMode mode) {
+        this.mode = mode;
+        return (J) this;
+    }
+
+    public Boolean getShowArrow() {
+        return showArrow;
+    }
+
+    public @org.jspecify.annotations.NonNull J setShowArrow(Boolean showArrow) {
+        this.showArrow = showArrow;
+        return (J) this;
+    }
+
+    public Object getRange() {
+        return range;
+    }
     /** Set range using a keyword: 'nearest' or 'exact'. */
-    public @org.jspecify.annotations.NonNull J setRange(String range) { this.range = range; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setRange(String range) {
+        this.range = range;
+        return (J) this;
+    }
     /** Set range using pixel distance. */
-    public @org.jspecify.annotations.NonNull J setRange(Integer pixels) { this.range = pixels; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setRange(Integer pixels) {
+        this.range = pixels;
+        return (J) this;
+    }
 
-    public AgTooltipPositionOptions<?> getPosition() { return position; }
-    public @org.jspecify.annotations.NonNull J setPosition(AgTooltipPositionOptions<?> position) { this.position = position; return (J) this; }
+    public AgTooltipPositionOptions<?> getPosition() {
+        return position;
+    }
 
-    public Boolean getPagination() { return pagination; }
-    public @org.jspecify.annotations.NonNull J setPagination(Boolean pagination) { this.pagination = pagination; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setPosition(AgTooltipPositionOptions<?> position) {
+        this.position = position;
+        return (J) this;
+    }
 
-    public Integer getDelay() { return delay; }
-    public @org.jspecify.annotations.NonNull J setDelay(Integer delay) { this.delay = delay; return (J) this; }
+    public Boolean getPagination() {
+        return pagination;
+    }
 
-    public AgAxisLabelWrapping getWrapping() { return wrapping; }
-    public @org.jspecify.annotations.NonNull J setWrapping(AgAxisLabelWrapping wrapping) { this.wrapping = wrapping; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setPagination(Boolean pagination) {
+        this.pagination = pagination;
+        return (J) this;
+    }
+
+    public Integer getDelay() {
+        return delay;
+    }
+
+    public @org.jspecify.annotations.NonNull J setDelay(Integer delay) {
+        this.delay = delay;
+        return (J) this;
+    }
+
+    public AgAxisLabelWrapping getWrapping() {
+        return wrapping;
+    }
+
+    public @org.jspecify.annotations.NonNull J setWrapping(AgAxisLabelWrapping wrapping) {
+        this.wrapping = wrapping;
+        return (J) this;
+    }
 }

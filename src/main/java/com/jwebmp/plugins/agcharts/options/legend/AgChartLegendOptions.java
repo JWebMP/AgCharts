@@ -5,7 +5,7 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
 /**
  * Legend options for AG Charts (community).
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgChartLegendOptions<J extends AgChartLegendOptions<J>> extends JavaScriptPart<J> {
@@ -119,7 +119,11 @@ public class AgChartLegendOptions<J extends AgChartLegendOptions<J>> extends Jav
 
     /** Convenience overload to set uniform padding for all sides. */
     public @org.jspecify.annotations.NonNull J setPadding(Integer padding) {
-        AgPadding<?> p = new AgPadding<>().setTop(padding).setRight(padding).setBottom(padding).setLeft(padding);
+        AgPadding<?> p = new AgPadding<>()
+                .setTop(padding)
+                .setRight(padding)
+                .setBottom(padding)
+                .setLeft(padding);
         this.padding = p;
         return (J) this;
     }

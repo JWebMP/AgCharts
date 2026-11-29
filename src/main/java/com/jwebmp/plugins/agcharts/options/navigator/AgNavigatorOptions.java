@@ -5,42 +5,89 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
 /**
  * Navigator options (Enterprise): enables zoom/pan with optional Mini Chart.
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AgNavigatorOptions<J extends AgNavigatorOptions<J>> extends JavaScriptPart<J>
-{
+public class AgNavigatorOptions<J extends AgNavigatorOptions<J>> extends JavaScriptPart<J> {
     private Boolean enabled;
-    private Integer height;        // PixelSize
-    private Integer cornerRadius;  // px
-    private Integer spacing;       // PixelSize distance to bottom axis
+    private Integer height; // PixelSize
+    private Integer cornerRadius; // px
+    private Integer spacing; // PixelSize distance to bottom axis
 
     private AgNavigatorMaskOptions<?> mask;
     private AgNavigatorHandleOptions<?> minHandle;
     private AgNavigatorHandleOptions<?> maxHandle;
     private AgNavigatorMiniChartOptions<?> miniChart;
 
-    public Boolean getEnabled() { return enabled; }
-    public @org.jspecify.annotations.NonNull J setEnabled(Boolean enabled) { this.enabled = enabled; return (J) this; }
+    public Boolean getEnabled() {
+        return enabled;
+    }
 
-    public Integer getHeight() { return height; }
-    public @org.jspecify.annotations.NonNull J setHeight(Integer height) { this.height = height; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setEnabled(Boolean enabled) {
+        this.enabled = enabled;
+        return (J) this;
+    }
 
-    public Integer getCornerRadius() { return cornerRadius; }
-    public @org.jspecify.annotations.NonNull J setCornerRadius(Integer cornerRadius) { this.cornerRadius = cornerRadius; return (J) this; }
+    public Integer getHeight() {
+        return height;
+    }
 
-    public Integer getSpacing() { return spacing; }
-    public @org.jspecify.annotations.NonNull J setSpacing(Integer spacing) { this.spacing = spacing; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setHeight(Integer height) {
+        this.height = height;
+        return (J) this;
+    }
 
-    public AgNavigatorMaskOptions<?> getMask() { return mask; }
-    public @org.jspecify.annotations.NonNull J setMask(AgNavigatorMaskOptions<?> mask) { this.mask = mask; return (J) this; }
+    public Integer getCornerRadius() {
+        return cornerRadius;
+    }
 
-    public AgNavigatorHandleOptions<?> getMinHandle() { return minHandle; }
-    public @org.jspecify.annotations.NonNull J setMinHandle(AgNavigatorHandleOptions<?> minHandle) { this.minHandle = minHandle; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setCornerRadius(Integer cornerRadius) {
+        this.cornerRadius = cornerRadius;
+        return (J) this;
+    }
 
-    public AgNavigatorHandleOptions<?> getMaxHandle() { return maxHandle; }
-    public @org.jspecify.annotations.NonNull J setMaxHandle(AgNavigatorHandleOptions<?> maxHandle) { this.maxHandle = maxHandle; return (J) this; }
+    public Integer getSpacing() {
+        return spacing;
+    }
 
-    public AgNavigatorMiniChartOptions<?> getMiniChart() { return miniChart; }
-    public @org.jspecify.annotations.NonNull J setMiniChart(AgNavigatorMiniChartOptions<?> miniChart) { this.miniChart = miniChart; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setSpacing(Integer spacing) {
+        this.spacing = spacing;
+        return (J) this;
+    }
+
+    public AgNavigatorMaskOptions<?> getMask() {
+        return mask;
+    }
+
+    public @org.jspecify.annotations.NonNull J setMask(AgNavigatorMaskOptions<?> mask) {
+        this.mask = mask;
+        return (J) this;
+    }
+
+    public AgNavigatorHandleOptions<?> getMinHandle() {
+        return minHandle;
+    }
+
+    public @org.jspecify.annotations.NonNull J setMinHandle(AgNavigatorHandleOptions<?> minHandle) {
+        this.minHandle = minHandle;
+        return (J) this;
+    }
+
+    public AgNavigatorHandleOptions<?> getMaxHandle() {
+        return maxHandle;
+    }
+
+    public @org.jspecify.annotations.NonNull J setMaxHandle(AgNavigatorHandleOptions<?> maxHandle) {
+        this.maxHandle = maxHandle;
+        return (J) this;
+    }
+
+    public AgNavigatorMiniChartOptions<?> getMiniChart() {
+        return miniChart;
+    }
+
+    public @org.jspecify.annotations.NonNull J setMiniChart(AgNavigatorMiniChartOptions<?> miniChart) {
+        this.miniChart = miniChart;
+        return (J) this;
+    }
 }

@@ -6,20 +6,20 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
 /**
  * Chart-level event listeners for AG Charts 12.2.0.
- * 
+ *
  * Defines callback handlers for chart events (click, hover, selection, etc.).
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgChartListenersOptions<J extends AgChartListenersOptions<J>> extends JavaScriptPart<J> {
     /** Raw JavaScript function for handling chart click events. */
     @JsonRawValue
     private String onClick;
-    
+
     /** Raw JavaScript function for handling hover/highlight events. */
     @JsonRawValue
     private String onHighlight;
-    
+
     /** Raw JavaScript function for handling selection events. */
     @JsonRawValue
     private String onSelection;

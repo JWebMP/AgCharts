@@ -5,7 +5,7 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
 /**
  * Label options for Cross Lines (Cartesian and Polar).
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgCartesianCrossLineLabelOptions<J extends AgCartesianCrossLineLabelOptions<J>> extends JavaScriptPart<J> {
@@ -17,6 +17,7 @@ public class AgCartesianCrossLineLabelOptions<J extends AgCartesianCrossLineLabe
     private Integer rotation;
     /** Font size in pixels. */
     private Integer fontSize;
+
     private String fontFamily;
     private String fontWeight;
     private String color;

@@ -6,7 +6,7 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
 /**
  * Sector label options for Donut series (labels inside sectors).
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgDonutSeriesSectorLabelOptions<J extends AgDonutSeriesSectorLabelOptions<J>> extends JavaScriptPart<J> {
@@ -20,21 +20,57 @@ public class AgDonutSeriesSectorLabelOptions<J extends AgDonutSeriesSectorLabelO
     @JsonRawValue
     private String formatter;
 
-    public Boolean getEnabled() { return enabled; }
-    public @org.jspecify.annotations.NonNull J setEnabled(Boolean enabled) { this.enabled = enabled; return (J) this; }
+    public Boolean getEnabled() {
+        return enabled;
+    }
 
-    public Integer getFontSize() { return fontSize; }
-    public @org.jspecify.annotations.NonNull J setFontSize(Integer fontSize) { this.fontSize = fontSize; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setEnabled(Boolean enabled) {
+        this.enabled = enabled;
+        return (J) this;
+    }
 
-    public String getFontFamily() { return fontFamily; }
-    public @org.jspecify.annotations.NonNull J setFontFamily(String fontFamily) { this.fontFamily = fontFamily; return (J) this; }
+    public Integer getFontSize() {
+        return fontSize;
+    }
 
-    public String getFontWeight() { return fontWeight; }
-    public @org.jspecify.annotations.NonNull J setFontWeight(String fontWeight) { this.fontWeight = fontWeight; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setFontSize(Integer fontSize) {
+        this.fontSize = fontSize;
+        return (J) this;
+    }
 
-    public String getColor() { return color; }
-    public @org.jspecify.annotations.NonNull J setColor(String color) { this.color = color; return (J) this; }
+    public String getFontFamily() {
+        return fontFamily;
+    }
 
-    public String getFormatter() { return formatter; }
-    public @org.jspecify.annotations.NonNull J setFormatter(String formatter) { this.formatter = formatter; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setFontFamily(String fontFamily) {
+        this.fontFamily = fontFamily;
+        return (J) this;
+    }
+
+    public String getFontWeight() {
+        return fontWeight;
+    }
+
+    public @org.jspecify.annotations.NonNull J setFontWeight(String fontWeight) {
+        this.fontWeight = fontWeight;
+        return (J) this;
+    }
+
+    public String getColor() {
+        return color;
+    }
+
+    public @org.jspecify.annotations.NonNull J setColor(String color) {
+        this.color = color;
+        return (J) this;
+    }
+
+    public String getFormatter() {
+        return formatter;
+    }
+
+    public @org.jspecify.annotations.NonNull J setFormatter(String formatter) {
+        this.formatter = formatter;
+        return (J) this;
+    }
 }

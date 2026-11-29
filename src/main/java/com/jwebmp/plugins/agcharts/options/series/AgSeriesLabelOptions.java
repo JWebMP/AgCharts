@@ -8,12 +8,13 @@ import com.jwebmp.plugins.agcharts.options.legend.AgPadding;
 
 /**
  * Label options for series with itemStyler support.
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgSeriesLabelOptions<J extends AgSeriesLabelOptions<J>> extends JavaScriptPart<J> {
     /** Whether labels are rendered. */
     private Boolean enabled;
+
     private Integer fontSize;
     private String fontFamily;
     private String fontWeight;
@@ -24,6 +25,7 @@ public class AgSeriesLabelOptions<J extends AgSeriesLabelOptions<J>> extends Jav
 
     /** Background fill for the label box: CSS color string or fill object (gradient/pattern/image). */
     private Object fill;
+
     private Double fillOpacity;
 
     /** Padding can be a number (uniform) or an object with per-side values. */

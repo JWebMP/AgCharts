@@ -31,69 +31,57 @@ import java.util.List;
  *
  * @param <J> the self-referencing generic type
  */
-public class AgCombinationChart<J extends AgCombinationChart<J>> extends AgChart<J>
-{
+public class AgCombinationChart<J extends AgCombinationChart<J>> extends AgChart<J> {
     private final List<AgSeriesBaseOptions<?>> series = new ArrayList<>();
     private AgAxesOptions<?> axes; // optional
 
-    public AgCombinationChart(String id)
-    {
+    public AgCombinationChart(String id) {
         super(id);
     }
 
     /** Add a series of any supported type (bar, line, area, scatter, bubble). */
-    public J addSeries(AgSeriesBaseOptions<?> s)
-    {
-        if (s != null)
-        {
+    public J addSeries(AgSeriesBaseOptions<?> s) {
+        if (s != null) {
             this.series.add(s);
         }
         return (J) this;
     }
 
     /** Replace the series array entirely. */
-    public @org.jspecify.annotations.NonNull J setSeries(List<AgSeriesBaseOptions<?>> series)
-    {
+    public @org.jspecify.annotations.NonNull J setSeries(List<AgSeriesBaseOptions<?>> series) {
         this.series.clear();
-        if (series != null)
-        {
+        if (series != null) {
             this.series.addAll(series);
         }
         return (J) this;
     }
 
     /** Optional: provide axes for primary/secondary configuration and customisation. */
-    public @org.jspecify.annotations.NonNull J setAxes(AgAxesOptions<?> axes)
-    {
+    public @org.jspecify.annotations.NonNull J setAxes(AgAxesOptions<?> axes) {
         this.axes = axes;
         return (J) this;
     }
 
-    public List<AgSeriesBaseOptions<?>> getSeries()
-    {
+    public List<AgSeriesBaseOptions<?>> getSeries() {
         return series;
     }
 
-    public AgAxesOptions<?> getAxes()
-    {
-        if (axes == null)
-        {
+    public AgAxesOptions<?> getAxes() {
+        if (axes == null) {
             axes = new AgAxesOptions<>();
         }
         return axes;
     }
 
     @Override
-    public Uni<AgChartOptions<?>> getInitialOptions(com.jwebmp.core.base.ajax.AjaxCall<?> call, com.jwebmp.core.base.ajax.AjaxResponse<?> response)
-    {
+    public Uni<AgChartOptions<?>> getInitialOptions(
+            com.jwebmp.core.base.ajax.AjaxCall<?> call, com.jwebmp.core.base.ajax.AjaxResponse<?> response) {
         return Uni.createFrom().item(() -> {
             AgChartOptions<?> options = new AgChartOptions<>();
-            if (!series.isEmpty())
-            {
+            if (!series.isEmpty()) {
                 options.setSeries(series);
             }
-            if (axes != null)
-            {
+            if (axes != null) {
                 options.setAxes(axes);
             }
             return options;

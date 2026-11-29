@@ -8,7 +8,7 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
  *
  * Configure how items and series appear when hovered (highlighted) or dimmed (unhighlighted).
  * Includes a bringToFront option to render the highlighted series above others.
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgSeriesHighlightOptions<J extends AgSeriesHighlightOptions<J>> extends JavaScriptPart<J> {
@@ -50,7 +50,8 @@ public class AgSeriesHighlightOptions<J extends AgSeriesHighlightOptions<J>> ext
         return unhighlightedItem;
     }
 
-    public @org.jspecify.annotations.NonNull J setUnhighlightedItem(AgSeriesHighlightStyleOptions<?> unhighlightedItem) {
+    public @org.jspecify.annotations.NonNull J setUnhighlightedItem(
+            AgSeriesHighlightStyleOptions<?> unhighlightedItem) {
         this.unhighlightedItem = unhighlightedItem;
         return (J) this;
     }
@@ -59,7 +60,8 @@ public class AgSeriesHighlightOptions<J extends AgSeriesHighlightOptions<J>> ext
         return highlightedSeries;
     }
 
-    public @org.jspecify.annotations.NonNull J setHighlightedSeries(AgSeriesHighlightStyleOptions<?> highlightedSeries) {
+    public @org.jspecify.annotations.NonNull J setHighlightedSeries(
+            AgSeriesHighlightStyleOptions<?> highlightedSeries) {
         this.highlightedSeries = highlightedSeries;
         return (J) this;
     }
@@ -68,7 +70,8 @@ public class AgSeriesHighlightOptions<J extends AgSeriesHighlightOptions<J>> ext
         return unhighlightedSeries;
     }
 
-    public @org.jspecify.annotations.NonNull J setUnhighlightedSeries(AgSeriesHighlightStyleOptions<?> unhighlightedSeries) {
+    public @org.jspecify.annotations.NonNull J setUnhighlightedSeries(
+            AgSeriesHighlightStyleOptions<?> unhighlightedSeries) {
         this.unhighlightedSeries = unhighlightedSeries;
         return (J) this;
     }

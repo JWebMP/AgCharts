@@ -10,23 +10,23 @@ import java.util.List;
  * Applies to either a single item (e.g., hovered marker) or a whole series when highlighted/unhighlighted.
  *
  * Only the specified properties are applied; unspecified ones fall back to the series defaults.
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgSeriesHighlightStyleOptions<J extends AgSeriesHighlightStyleOptions<J>> extends JavaScriptPart<J> {
     // Generic shape/marker styling
-    private Object fill;          // CSS color or fill object (gradient/pattern/image)
-    private Double fillOpacity;   // 0..1
+    private Object fill; // CSS color or fill object (gradient/pattern/image)
+    private Double fillOpacity; // 0..1
 
-    private String stroke;        // CSS color
-    private Integer strokeWidth;  // pixels
+    private String stroke; // CSS color
+    private Integer strokeWidth; // pixels
     private Double strokeOpacity; // 0..1
 
-    private List<Integer> lineDash;      // [dash, gap, ...]
-    private Integer lineDashOffset;      // pixels
+    private List<Integer> lineDash; // [dash, gap, ...]
+    private Integer lineDashOffset; // pixels
 
-    private Integer size;         // marker size, where applicable
-    private Double opacity;       // overall opacity for series/markers
+    private Integer size; // marker size, where applicable
+    private Double opacity; // overall opacity for series/markers
     private Double dimOpacity;
 
     public Object getFill() {

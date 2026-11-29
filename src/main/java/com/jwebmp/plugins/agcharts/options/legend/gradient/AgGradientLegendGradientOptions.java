@@ -5,19 +5,30 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
 /**
  * Gradient bar dimension options inside the Gradient Legend.
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AgGradientLegendGradientOptions<J extends AgGradientLegendGradientOptions<J>> extends JavaScriptPart<J>
-{
+public class AgGradientLegendGradientOptions<J extends AgGradientLegendGradientOptions<J>> extends JavaScriptPart<J> {
     /** Thickness of the gradient bar (width if vertical). */
     private Integer thickness;
     /** Preferred initial length of the gradient bar, constrained by container. */
     private Integer preferredLength;
 
-    public Integer getThickness() {return thickness;}
-    public @org.jspecify.annotations.NonNull J setThickness(Integer thickness) {this.thickness = thickness;return (J) this;}
+    public Integer getThickness() {
+        return thickness;
+    }
 
-    public Integer getPreferredLength() {return preferredLength;}
-    public @org.jspecify.annotations.NonNull J setPreferredLength(Integer preferredLength) {this.preferredLength = preferredLength;return (J) this;}
+    public @org.jspecify.annotations.NonNull J setThickness(Integer thickness) {
+        this.thickness = thickness;
+        return (J) this;
+    }
+
+    public Integer getPreferredLength() {
+        return preferredLength;
+    }
+
+    public @org.jspecify.annotations.NonNull J setPreferredLength(Integer preferredLength) {
+        this.preferredLength = preferredLength;
+        return (J) this;
+    }
 }

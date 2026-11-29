@@ -35,12 +35,9 @@ import java.util.Set;
  */
 @NgComponentReference(EventBusService.class)
 @NgComponentReference(DynamicData.class)
-
 @NgImportReference(value = "AgCharts", reference = "ag-charts-angular")
 @NgImportModule("AgCharts")
-
 @NgImportReference(value = "v4 as uuidv4", reference = "uuid")
-
 
 // Angular glue - holds runtime state and behaviour.
 @NgSignal(type = "any | undefined", referenceName = "chartOptions", value = "undefined")
@@ -52,82 +49,76 @@ import java.util.Set;
 @NgField("readonly chartReady = computed(()=>!!this.chartOptions());")
 
 // Subscribe to EventBus for options updates.
-@NgMethod("initializeOptionsListener() {\n" +
-        "  const observer = {\n" +
-        "    next: (data: any) => this.handleOptionsEvent(data),\n" +
-        "    error: (err: any) => console.error('[AgChart] options listener error:', err),\n" +
-        "    complete: () => console.log('[AgChart] options listener completed'),\n" +
-        "  };\n" +
-        "  this.subscriptionOptions = this.eventBusService\n" +
-        "    .listen(this.listenerName + 'Options', this.handlerId)\n" +
-        "    .subscribe(observer);\n" +
-        "}")
+@NgMethod("initializeOptionsListener() {\n" + "  const observer = {\n"
+        + "    next: (data: any) => this.handleOptionsEvent(data),\n"
+        + "    error: (err: any) => console.error('[AgChart] options listener error:', err),\n"
+        + "    complete: () => console.log('[AgChart] options listener completed'),\n"
+        + "  };\n"
+        + "  this.subscriptionOptions = this.eventBusService\n"
+        + "    .listen(this.listenerName + 'Options', this.handlerId)\n"
+        + "    .subscribe(observer);\n"
+        + "}")
 
 // Apply options payloads (supports JSON string or object).
-@NgMethod("handleOptionsEvent(data: any) {\n" +
-        "  try {\n" +
-        "    const payload = typeof data === 'string' ? JSON.parse(data) : data;\n" +
-        "    // Some servers wrap in { out: [...] }\n" +
-        "    const options = payload && payload.out && payload.out[0] ? payload.out[0] : payload;\n" +
-        "    this.chartOptions.set(options);\n" +
-        "  } catch (e) {\n" +
-        "    console.error('[AgChart] Failed to parse options payload', e, data);\n" +
-        "  }\n" +
-        "}")
+@NgMethod("handleOptionsEvent(data: any) {\n" + "  try {\n"
+        + "    const payload = typeof data === 'string' ? JSON.parse(data) : data;\n"
+        + "    // Some servers wrap in { out: [...] }\n"
+        + "    const options = payload && payload.out && payload.out[0] ? payload.out[0] : payload;\n"
+        + "    this.chartOptions.set(options);\n"
+        + "  } catch (e) {\n"
+        + "    console.error('[AgChart] Failed to parse options payload', e, data);\n"
+        + "  }\n"
+        + "}")
 
 // Request initial options from the server via the event bus (WebSocket behind the scenes).
-@NgMethod("fetchOptions() {\n" +
-        "  this.eventBusService.send(this.listenerName + 'Options', {\n" +
-        "    className: this.clazzName,\n" +
-        "    listenerName: this.listenerName + 'Options'\n" +
-        "  }, this.listenerName + 'Options');\n" +
-        "}")
+@NgMethod("fetchOptions() {\n" + "  this.eventBusService.send(this.listenerName + 'Options', {\n"
+        + "    className: this.clazzName,\n"
+        + "    listenerName: this.listenerName + 'Options'\n"
+        + "  }, this.listenerName + 'Options');\n"
+        + "}")
 
 // Listen for server-pushed data updates
-@NgMethod("initializeDataListener() {\n" +
-        "  const observer = {\n" +
-        "    next: (data: any) => this.handleDataEvent(data),\n" +
-        "    error: (err: any) => console.error('[AgChart] data listener error:', err),\n" +
-        "    complete: () => console.log('[AgChart] data listener completed'),\n" +
-        "  };\n" +
-        "  this.subscriptionData = this.eventBusService\n" +
-        "    .listen(this.listenerName + 'Data', this.handlerId)\n" +
-        "    .subscribe(observer);\n" +
-        "}")
+@NgMethod("initializeDataListener() {\n" + "  const observer = {\n"
+        + "    next: (data: any) => this.handleDataEvent(data),\n"
+        + "    error: (err: any) => console.error('[AgChart] data listener error:', err),\n"
+        + "    complete: () => console.log('[AgChart] data listener completed'),\n"
+        + "  };\n"
+        + "  this.subscriptionData = this.eventBusService\n"
+        + "    .listen(this.listenerName + 'Data', this.handlerId)\n"
+        + "    .subscribe(observer);\n"
+        + "}")
 
 // Apply incoming data into options structure without overwriting other config
-@NgMethod("handleDataEvent(data: any) {\n" +
-        "  try {\n" +
-        "    const payload = typeof data === 'string' ? JSON.parse(data) : data;\n" +
-        "    const value = payload && payload.out && payload.out[0] ? payload.out[0] : payload;\n" +
-        "    this.chartData = value;\n" +
-        "    const current = this.chartOptions();\n" +
-        "    if (!current) { return; }\n" +
-        "    let updated;\n" +
-        "    if (Array.isArray(current.series) && current.series.length > 0) {\n" +
-        "      // Common case: first series data\n" +
-        "      updated = { ...current, series: [ { ...current.series[0], data: value }, ...current.series.slice(1) ] };\n" +
-        "    } else {\n" +
-        "      // Fallback: place on options.data\n" +
-        "      updated = { ...current, data: value };\n" +
-        "    }\n" +
-        "    this.chartOptions.set(updated);\n" +
-        "  } catch (e) {\n" +
-        "    console.error('[AgChart] Failed to parse data payload', e, data);\n" +
-        "  }\n" +
-        "}")
+@NgMethod("handleDataEvent(data: any) {\n" + "  try {\n"
+        + "    const payload = typeof data === 'string' ? JSON.parse(data) : data;\n"
+        + "    const value = payload && payload.out && payload.out[0] ? payload.out[0] : payload;\n"
+        + "    this.chartData = value;\n"
+        + "    const current = this.chartOptions();\n"
+        + "    if (!current) { return; }\n"
+        + "    let updated;\n"
+        + "    if (Array.isArray(current.series) && current.series.length > 0) {\n"
+        + "      // Common case: first series data\n"
+        + "      updated = { ...current, series: [ { ...current.series[0], data: value }, ...current.series.slice(1) ] };\n"
+        + "    } else {\n"
+        + "      // Fallback: place on options.data\n"
+        + "      updated = { ...current, data: value };\n"
+        + "    }\n"
+        + "    this.chartOptions.set(updated);\n"
+        + "  } catch (e) {\n"
+        + "    console.error('[AgChart] Failed to parse data payload', e, data);\n"
+        + "  }\n"
+        + "}")
 
 // Request initial data from server
-@NgMethod("fetchDataChannel() {\n" +
-        "  this.eventBusService.send(this.listenerName + 'Data', {\n" +
-        "    className: this.clazzName,\n" +
-        "    listenerName: this.listenerName + 'Data'\n" +
-        "  }, this.listenerName + 'Data');\n" +
-        "}")
-
-@NgAfterViewInit("this.initializeOptionsListener(); this.initializeDataListener(); this.fetchOptions(); this.fetchDataChannel();")
-@NgOnDestroy("this.subscriptionOptions?.unsubscribe(); this.subscriptionData?.unsubscribe(); this.eventBusService.unregisterListener(this.listenerName + 'Options', this.handlerId); this.eventBusService.unregisterListener(this.listenerName + 'Data', this.handlerId);")
-
+@NgMethod("fetchDataChannel() {\n" + "  this.eventBusService.send(this.listenerName + 'Data', {\n"
+        + "    className: this.clazzName,\n"
+        + "    listenerName: this.listenerName + 'Data'\n"
+        + "  }, this.listenerName + 'Data');\n"
+        + "}")
+@NgAfterViewInit(
+        "this.initializeOptionsListener(); this.initializeDataListener(); this.fetchOptions(); this.fetchDataChannel();")
+@NgOnDestroy(
+        "this.subscriptionOptions?.unsubscribe(); this.subscriptionData?.unsubscribe(); this.eventBusService.unregisterListener(this.listenerName + 'Options', this.handlerId); this.eventBusService.unregisterListener(this.listenerName + 'Data', this.handlerId);")
 @NgImportReference(value = "Subscription", reference = "rxjs")
 @NgMethod("""
         private generateHandlerId(): string {
@@ -135,36 +126,31 @@ import java.util.Set;
         }
         """)
 
-
 /**
  * @param <J> the self-referencing generic type
  */
-public abstract class AgChart<J extends AgChart<J>> extends DivSimple<J> implements INgComponent<J>
-{
+public abstract class AgChart<J extends AgChart<J>> extends DivSimple<J> implements INgComponent<J> {
     private NgIf ngIfWrapper;
 
-    public AgChart()
-    {
+    public AgChart() {
         super();
     }
 
-    public AgChart(String id)
-    {
+    public AgChart(String id) {
         setID(id);
         setTag("ag-charts");
         addAttribute("[options]", "chartOptions()");
         ngIfWrapper = new NgIf("chartReady() && chartOptions()");
 
-        addConfiguration(AnnotationUtils.getNgField("readonly listenerName = '" + getID() + "';",false,true));
-        addConfiguration(AnnotationUtils.getNgField("readonly clazzName = '" + getClass().getCanonicalName() + "';",false,true));
+        addConfiguration(AnnotationUtils.getNgField("readonly listenerName = '" + getID() + "';", false, true));
+        addConfiguration(AnnotationUtils.getNgField(
+                "readonly clazzName = '" + getClass().getCanonicalName() + "';", false, true));
         registerWebSocketListeners();
     }
 
     @Override
-    protected StringBuilder renderHTML(int tabCount)
-    {
-        if (ngIfWrapper != null)
-        {
+    protected StringBuilder renderHTML(int tabCount) {
+        if (ngIfWrapper != null) {
             NgIf wrapper = ngIfWrapper;
             ngIfWrapper = null;
             wrapper.add(this);
@@ -187,41 +173,34 @@ public abstract class AgChart<J extends AgChart<J>> extends DivSimple<J> impleme
      * with access to the AjaxCall and AjaxResponse context.
      * If the emitted item is null, no data message will be sent unless the server pushes later.
      */
-    public Uni<Object> getInitialData(AjaxCall<?> call, AjaxResponse<?> response)
-    {
+    public Uni<Object> getInitialData(AjaxCall<?> call, AjaxResponse<?> response) {
         return Uni.createFrom().nullItem();
     }
 
-    protected String getListenerName()
-    {
+    protected String getListenerName() {
         return getID();
     }
 
-    protected String getListenerNameOptions()
-    {
+    protected String getListenerNameOptions() {
         return getID() + "Options";
     }
 
-    protected String getListenerNameData()
-    {
+    protected String getListenerNameData() {
         return getID() + "Data";
     }
 
-    protected void registerWebSocketListeners()
-    {
-        if (!IGuicedWebSocket.isWebSocketReceiverRegistered(getListenerNameOptions()))
-        {
-            IGuicedWebSocket.addWebSocketMessageReceiver(new InitialOptionsReceiver(getListenerNameOptions(), getClass()));
+    protected void registerWebSocketListeners() {
+        if (!IGuicedWebSocket.isWebSocketReceiverRegistered(getListenerNameOptions())) {
+            IGuicedWebSocket.addWebSocketMessageReceiver(
+                    new InitialOptionsReceiver(getListenerNameOptions(), getClass()));
         }
-        if (!IGuicedWebSocket.isWebSocketReceiverRegistered(getListenerNameData()))
-        {
+        if (!IGuicedWebSocket.isWebSocketReceiverRegistered(getListenerNameData())) {
             IGuicedWebSocket.addWebSocketMessageReceiver(new DataReceiver(getListenerNameData(), getClass()));
         }
     }
 
     @Override
-    public List<String> styles()
-    {
+    public List<String> styles() {
         List<String> out = INgComponent.super.styles();
         out.add(":host { display: block; position: relative; width:100%;height:100% }");
         return out;
@@ -230,88 +209,75 @@ public abstract class AgChart<J extends AgChart<J>> extends DivSimple<J> impleme
     /**
      * Receives initial options over WebSocket and returns them to the client.
      */
-    private static class InitialOptionsReceiver extends WebSocketAbstractCallReceiver<InitialOptionsReceiver>
-    {
+    private static class InitialOptionsReceiver extends WebSocketAbstractCallReceiver<InitialOptionsReceiver> {
         private String listenerName;
         private Class<? extends AgChart> actionClass;
 
         public InitialOptionsReceiver() {}
 
-        public InitialOptionsReceiver(String listenerName, Class<? extends AgChart> actionClass)
-        {
+        public InitialOptionsReceiver(String listenerName, Class<? extends AgChart> actionClass) {
             this.listenerName = listenerName;
             this.actionClass = actionClass;
         }
 
-        public Set<String> messageNames()
-        {
+        public Set<String> messageNames() {
             return Set.of(listenerName);
         }
 
-
         @Override
-        public String getMessageDirector()
-        {
+        public String getMessageDirector() {
             return listenerName;
         }
 
         @Override
-        public io.smallrye.mutiny.Uni<AjaxResponse<?>> action(AjaxCall<?> call, AjaxResponse<?> response)
-        {
+        public io.smallrye.mutiny.Uni<AjaxResponse<?>> action(AjaxCall<?> call, AjaxResponse<?> response) {
             return IGuiceContext.get(actionClass)
-                                .getInitialOptions(call, response)
-                                .onItem()
-                                .transform(initial -> {
-                                    if (initial == null)
-                                    {
-                                        return null;
-                                    }
-                                    response.addDataResponse(listenerName, (com.jwebmp.plugins.agcharts.options.AgChartOptions<?>) initial);
-                                    return response;
-                                });
+                    .getInitialOptions(call, response)
+                    .onItem()
+                    .transform(initial -> {
+                        if (initial == null) {
+                            return null;
+                        }
+                        response.addDataResponse(
+                                listenerName, (com.jwebmp.plugins.agcharts.options.AgChartOptions<?>) initial);
+                        return response;
+                    });
         }
     }
 
     /**
      * Receives initial data over WebSocket and returns them to the client.
      */
-    private static class DataReceiver extends WebSocketAbstractCallReceiver<DataReceiver>
-    {
+    private static class DataReceiver extends WebSocketAbstractCallReceiver<DataReceiver> {
         private String listenerName;
         private Class<? extends AgChart> actionClass;
 
         public DataReceiver() {}
 
-        public DataReceiver(String listenerName, Class<? extends AgChart> actionClass)
-        {
+        public DataReceiver(String listenerName, Class<? extends AgChart> actionClass) {
             this.listenerName = listenerName;
             this.actionClass = actionClass;
         }
 
-        public Set<String> messageNames()
-        {
+        public Set<String> messageNames() {
             return Set.of(listenerName);
         }
 
-
         @Override
-        public String getMessageDirector()
-        {
+        public String getMessageDirector() {
             return listenerName;
         }
 
         @Override
-        public io.smallrye.mutiny.Uni<AjaxResponse<?>> action(AjaxCall<?> call, AjaxResponse<?> response)
-        {
+        public io.smallrye.mutiny.Uni<AjaxResponse<?>> action(AjaxCall<?> call, AjaxResponse<?> response) {
             return IGuiceContext.get(actionClass)
-                                .getInitialData(call, response)
-                                .onItem()
-                                .transform(data -> {
-                                    DynamicData dd = new DynamicData().addData(data);
-                                    response.addDataResponse(listenerName, dd);
-                                    return response;
-                                });
+                    .getInitialData(call, response)
+                    .onItem()
+                    .transform(data -> {
+                        DynamicData dd = new DynamicData().addData(data);
+                        response.addDataResponse(listenerName, dd);
+                        return response;
+                    });
         }
     }
-
 }

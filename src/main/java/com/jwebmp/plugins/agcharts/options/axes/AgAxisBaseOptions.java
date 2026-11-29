@@ -7,7 +7,7 @@ import java.util.List;
 
 /**
  * Common axis options shared by all cartesian axis types.
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgAxisBaseOptions<J extends AgAxisBaseOptions<J>> extends JavaScriptPart<J> {
@@ -23,8 +23,8 @@ public class AgAxisBaseOptions<J extends AgAxisBaseOptions<J>> extends JavaScrip
      */
     private Boolean nice;
 
-    private Integer thickness;            // PixelSize
-    private Double maxThicknessRatio;     // Ratio
+    private Integer thickness; // PixelSize
+    private Double maxThicknessRatio; // Ratio
 
     private AgAxisCaptionOptions<?> title;
     private AgCrosshairOptions<?> crosshair;

@@ -35,18 +35,20 @@ import java.util.List;
  * Root Chart options for AG Charts 13.0.0 (Community).
  * <p>
  * Aggregates chart-level configuration for axes, series, legend, tooltip, theme, locale, overlays, navigator,
- * gradient legend, and all 23 modern AG Charts 13 features (highlight, animation, zoom, ranges, sync, contextMenu, 
+ * gradient legend, and all 23 modern AG Charts 13 features (highlight, animation, zoom, ranges, sync, contextMenu,
  * dataSource, keyboard, touch, listeners, formatter, container, data, annotations, initialState, misc).
  * <p>
  * All properties are optional and follow CRTP fluent setters for builder-like syntax.
  * <p>
  * Minimum supported version: AG Charts 13.0.0. No backwards compatibility with earlier versions.
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
-public class AgChartOptions<J extends AgChartOptions<J>> extends JavaScriptPart<J>
-{
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
+public class AgChartOptions<J extends AgChartOptions<J>> extends JavaScriptPart<J> {
     // --- Core Chart Elements ---
     private AgAxesOptions<?> axes;
     private AgChartLegendOptions<?> legend;
@@ -103,108 +105,324 @@ public class AgChartOptions<J extends AgChartOptions<J>> extends JavaScriptPart<
         return (J) this;
     }
 
-    public AgChartLegendOptions<?> getLegend() { return legend; }
-    public @org.jspecify.annotations.NonNull J setLegend(AgChartLegendOptions<?> legend) { this.legend = legend; return (J) this; }
+    public AgChartLegendOptions<?> getLegend() {
+        return legend;
+    }
 
-    public List<AgSeriesBaseOptions<?>> getSeries() { return series; }
-    public @org.jspecify.annotations.NonNull J setSeries(List<AgSeriesBaseOptions<?>> series) { this.series = series; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setLegend(AgChartLegendOptions<?> legend) {
+        this.legend = legend;
+        return (J) this;
+    }
 
-    public Object getTheme() { return theme; }
-    public @org.jspecify.annotations.NonNull J setTheme(AgChartTheme<?> theme) { this.theme = theme; return (J) this; }
-    public @org.jspecify.annotations.NonNull J setTheme(String themeName) { this.theme = themeName; return (J) this; }
+    public List<AgSeriesBaseOptions<?>> getSeries() {
+        return series;
+    }
 
-    public AgLocaleOptions<?> getLocale() { return locale; }
-    public @org.jspecify.annotations.NonNull J setLocale(AgLocaleOptions<?> locale) { this.locale = locale; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setSeries(List<AgSeriesBaseOptions<?>> series) {
+        this.series = series;
+        return (J) this;
+    }
 
-    public AgChartTooltipOptions<?> getTooltip() { return tooltip; }
-    public @org.jspecify.annotations.NonNull J setTooltip(AgChartTooltipOptions<?> tooltip) { this.tooltip = tooltip; return (J) this; }
+    public Object getTheme() {
+        return theme;
+    }
 
-    public AgChartBackground<?> getBackground() { return background; }
-    public @org.jspecify.annotations.NonNull J setBackground(AgChartBackground<?> background) { this.background = background; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setTheme(AgChartTheme<?> theme) {
+        this.theme = theme;
+        return (J) this;
+    }
 
-    public AgSeriesAreaOptions<?> getSeriesArea() { return seriesArea; }
-    public @org.jspecify.annotations.NonNull J setSeriesArea(AgSeriesAreaOptions<?> seriesArea) { this.seriesArea = seriesArea; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setTheme(String themeName) {
+        this.theme = themeName;
+        return (J) this;
+    }
 
-    public com.jwebmp.plugins.agcharts.options.overlays.AgChartOverlaysOptions<?> getOverlays() { return overlays; }
-    public @org.jspecify.annotations.NonNull J setOverlays(com.jwebmp.plugins.agcharts.options.overlays.AgChartOverlaysOptions<?> overlays) { this.overlays = overlays; return (J) this; }
+    public AgLocaleOptions<?> getLocale() {
+        return locale;
+    }
 
-    public com.jwebmp.plugins.agcharts.options.legend.gradient.AgGradientLegendOptions<?> getGradientLegend() { return gradientLegend; }
-    public @org.jspecify.annotations.NonNull J setGradientLegend(com.jwebmp.plugins.agcharts.options.legend.gradient.AgGradientLegendOptions<?> gradientLegend) { this.gradientLegend = gradientLegend; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setLocale(AgLocaleOptions<?> locale) {
+        this.locale = locale;
+        return (J) this;
+    }
 
-    public com.jwebmp.plugins.agcharts.options.navigator.AgNavigatorOptions<?> getNavigator() { return navigator; }
-    public @org.jspecify.annotations.NonNull J setNavigator(com.jwebmp.plugins.agcharts.options.navigator.AgNavigatorOptions<?> navigator) { this.navigator = navigator; return (J) this; }
+    public AgChartTooltipOptions<?> getTooltip() {
+        return tooltip;
+    }
 
-    public Integer getWidth() { return width; }
-    public @org.jspecify.annotations.NonNull J setWidth(Integer width) { this.width = width; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setTooltip(AgChartTooltipOptions<?> tooltip) {
+        this.tooltip = tooltip;
+        return (J) this;
+    }
 
-    public Integer getHeight() { return height; }
-    public @org.jspecify.annotations.NonNull J setHeight(Integer height) { this.height = height; return (J) this; }
+    public AgChartBackground<?> getBackground() {
+        return background;
+    }
 
-    public Integer getMinWidth() { return minWidth; }
-    public @org.jspecify.annotations.NonNull J setMinWidth(Integer minWidth) { this.minWidth = minWidth; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setBackground(AgChartBackground<?> background) {
+        this.background = background;
+        return (J) this;
+    }
 
-    public Integer getMinHeight() { return minHeight; }
-    public @org.jspecify.annotations.NonNull J setMinHeight(Integer minHeight) { this.minHeight = minHeight; return (J) this; }
+    public AgSeriesAreaOptions<?> getSeriesArea() {
+        return seriesArea;
+    }
 
-    public Object getPadding() { return padding; }
-    public @org.jspecify.annotations.NonNull J setPadding(Integer padding) { this.padding = padding; return (J) this; }
-    public @org.jspecify.annotations.NonNull J setPadding(com.jwebmp.plugins.agcharts.options.legend.AgPadding<?> padding) { this.padding = padding; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setSeriesArea(AgSeriesAreaOptions<?> seriesArea) {
+        this.seriesArea = seriesArea;
+        return (J) this;
+    }
 
-    public AgChartCaptionOptions<?> getTitle() { return title; }
-    public @org.jspecify.annotations.NonNull J setTitle(AgChartCaptionOptions<?> title) { this.title = title; return (J) this; }
+    public com.jwebmp.plugins.agcharts.options.overlays.AgChartOverlaysOptions<?> getOverlays() {
+        return overlays;
+    }
 
-    public AgChartCaptionOptions<?> getSubtitle() { return subtitle; }
-    public @org.jspecify.annotations.NonNull J setSubtitle(AgChartCaptionOptions<?> subtitle) { this.subtitle = subtitle; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setOverlays(
+            com.jwebmp.plugins.agcharts.options.overlays.AgChartOverlaysOptions<?> overlays) {
+        this.overlays = overlays;
+        return (J) this;
+    }
 
-    public AgChartCaptionOptions<?> getFootnote() { return footnote; }
-    public @org.jspecify.annotations.NonNull J setFootnote(AgChartCaptionOptions<?> footnote) { this.footnote = footnote; return (J) this; }
+    public com.jwebmp.plugins.agcharts.options.legend.gradient.AgGradientLegendOptions<?> getGradientLegend() {
+        return gradientLegend;
+    }
+
+    public @org.jspecify.annotations.NonNull J setGradientLegend(
+            com.jwebmp.plugins.agcharts.options.legend.gradient.AgGradientLegendOptions<?> gradientLegend) {
+        this.gradientLegend = gradientLegend;
+        return (J) this;
+    }
+
+    public com.jwebmp.plugins.agcharts.options.navigator.AgNavigatorOptions<?> getNavigator() {
+        return navigator;
+    }
+
+    public @org.jspecify.annotations.NonNull J setNavigator(
+            com.jwebmp.plugins.agcharts.options.navigator.AgNavigatorOptions<?> navigator) {
+        this.navigator = navigator;
+        return (J) this;
+    }
+
+    public Integer getWidth() {
+        return width;
+    }
+
+    public @org.jspecify.annotations.NonNull J setWidth(Integer width) {
+        this.width = width;
+        return (J) this;
+    }
+
+    public Integer getHeight() {
+        return height;
+    }
+
+    public @org.jspecify.annotations.NonNull J setHeight(Integer height) {
+        this.height = height;
+        return (J) this;
+    }
+
+    public Integer getMinWidth() {
+        return minWidth;
+    }
+
+    public @org.jspecify.annotations.NonNull J setMinWidth(Integer minWidth) {
+        this.minWidth = minWidth;
+        return (J) this;
+    }
+
+    public Integer getMinHeight() {
+        return minHeight;
+    }
+
+    public @org.jspecify.annotations.NonNull J setMinHeight(Integer minHeight) {
+        this.minHeight = minHeight;
+        return (J) this;
+    }
+
+    public Object getPadding() {
+        return padding;
+    }
+
+    public @org.jspecify.annotations.NonNull J setPadding(Integer padding) {
+        this.padding = padding;
+        return (J) this;
+    }
+
+    public @org.jspecify.annotations.NonNull J setPadding(
+            com.jwebmp.plugins.agcharts.options.legend.AgPadding<?> padding) {
+        this.padding = padding;
+        return (J) this;
+    }
+
+    public AgChartCaptionOptions<?> getTitle() {
+        return title;
+    }
+
+    public @org.jspecify.annotations.NonNull J setTitle(AgChartCaptionOptions<?> title) {
+        this.title = title;
+        return (J) this;
+    }
+
+    public AgChartCaptionOptions<?> getSubtitle() {
+        return subtitle;
+    }
+
+    public @org.jspecify.annotations.NonNull J setSubtitle(AgChartCaptionOptions<?> subtitle) {
+        this.subtitle = subtitle;
+        return (J) this;
+    }
+
+    public AgChartCaptionOptions<?> getFootnote() {
+        return footnote;
+    }
+
+    public @org.jspecify.annotations.NonNull J setFootnote(AgChartCaptionOptions<?> footnote) {
+        this.footnote = footnote;
+        return (J) this;
+    }
 
     // --- NEW: All 23 AG Charts 13.0.0 Options Getters/Setters ---
-    public AgChartHighlightOptions<?> getHighlight() { return highlight; }
-    public @org.jspecify.annotations.NonNull J setHighlight(AgChartHighlightOptions<?> highlight) { this.highlight = highlight; return (J) this; }
+    public AgChartHighlightOptions<?> getHighlight() {
+        return highlight;
+    }
 
-    public AgChartAnimationOptions<?> getAnimation() { return animation; }
-    public @org.jspecify.annotations.NonNull J setAnimation(AgChartAnimationOptions<?> animation) { this.animation = animation; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setHighlight(AgChartHighlightOptions<?> highlight) {
+        this.highlight = highlight;
+        return (J) this;
+    }
 
-    public AgChartZoomOptions<?> getZoom() { return zoom; }
-    public @org.jspecify.annotations.NonNull J setZoom(AgChartZoomOptions<?> zoom) { this.zoom = zoom; return (J) this; }
+    public AgChartAnimationOptions<?> getAnimation() {
+        return animation;
+    }
 
-    public AgChartRangesOptions<?> getRanges() { return ranges; }
-    public @org.jspecify.annotations.NonNull J setRanges(AgChartRangesOptions<?> ranges) { this.ranges = ranges; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setAnimation(AgChartAnimationOptions<?> animation) {
+        this.animation = animation;
+        return (J) this;
+    }
 
-    public AgChartSyncOptions<?> getSync() { return sync; }
-    public @org.jspecify.annotations.NonNull J setSync(AgChartSyncOptions<?> sync) { this.sync = sync; return (J) this; }
+    public AgChartZoomOptions<?> getZoom() {
+        return zoom;
+    }
 
-    public AgChartContextMenuOptions<?> getContextMenu() { return contextMenu; }
-    public @org.jspecify.annotations.NonNull J setContextMenu(AgChartContextMenuOptions<?> contextMenu) { this.contextMenu = contextMenu; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setZoom(AgChartZoomOptions<?> zoom) {
+        this.zoom = zoom;
+        return (J) this;
+    }
 
-    public AgChartDataSourceOptions<?> getDataSource() { return dataSource; }
-    public @org.jspecify.annotations.NonNull J setDataSource(AgChartDataSourceOptions<?> dataSource) { this.dataSource = dataSource; return (J) this; }
+    public AgChartRangesOptions<?> getRanges() {
+        return ranges;
+    }
 
-    public AgChartKeyboardOptions<?> getKeyboard() { return keyboard; }
-    public @org.jspecify.annotations.NonNull J setKeyboard(AgChartKeyboardOptions<?> keyboard) { this.keyboard = keyboard; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setRanges(AgChartRangesOptions<?> ranges) {
+        this.ranges = ranges;
+        return (J) this;
+    }
 
-    public AgChartTouchOptions<?> getTouch() { return touch; }
-    public @org.jspecify.annotations.NonNull J setTouch(AgChartTouchOptions<?> touch) { this.touch = touch; return (J) this; }
+    public AgChartSyncOptions<?> getSync() {
+        return sync;
+    }
 
-    public AgChartListenersOptions<?> getListeners() { return listeners; }
-    public @org.jspecify.annotations.NonNull J setListeners(AgChartListenersOptions<?> listeners) { this.listeners = listeners; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setSync(AgChartSyncOptions<?> sync) {
+        this.sync = sync;
+        return (J) this;
+    }
 
-    public AgChartFormatterOptions<?> getFormatter() { return formatter; }
-    public @org.jspecify.annotations.NonNull J setFormatter(AgChartFormatterOptions<?> formatter) { this.formatter = formatter; return (J) this; }
+    public AgChartContextMenuOptions<?> getContextMenu() {
+        return contextMenu;
+    }
 
-    public AgChartContainerOptions<?> getContainer() { return container; }
-    public @org.jspecify.annotations.NonNull J setContainer(AgChartContainerOptions<?> container) { this.container = container; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setContextMenu(AgChartContextMenuOptions<?> contextMenu) {
+        this.contextMenu = contextMenu;
+        return (J) this;
+    }
 
-    public AgChartDataOptions<?> getData() { return data; }
-    public @org.jspecify.annotations.NonNull J setData(AgChartDataOptions<?> data) { this.data = data; return (J) this; }
+    public AgChartDataSourceOptions<?> getDataSource() {
+        return dataSource;
+    }
 
-    public AgChartAnnotationsOptions<?> getAnnotations() { return annotations; }
-    public @org.jspecify.annotations.NonNull J setAnnotations(AgChartAnnotationsOptions<?> annotations) { this.annotations = annotations; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setDataSource(AgChartDataSourceOptions<?> dataSource) {
+        this.dataSource = dataSource;
+        return (J) this;
+    }
 
-    public AgChartInitialStateOptions<?> getInitialState() { return initialState; }
-    public @org.jspecify.annotations.NonNull J setInitialState(AgChartInitialStateOptions<?> initialState) { this.initialState = initialState; return (J) this; }
+    public AgChartKeyboardOptions<?> getKeyboard() {
+        return keyboard;
+    }
 
-    public AgChartMiscOptions<?> getMisc() { return misc; }
-    public @org.jspecify.annotations.NonNull J setMisc(AgChartMiscOptions<?> misc) { this.misc = misc; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setKeyboard(AgChartKeyboardOptions<?> keyboard) {
+        this.keyboard = keyboard;
+        return (J) this;
+    }
+
+    public AgChartTouchOptions<?> getTouch() {
+        return touch;
+    }
+
+    public @org.jspecify.annotations.NonNull J setTouch(AgChartTouchOptions<?> touch) {
+        this.touch = touch;
+        return (J) this;
+    }
+
+    public AgChartListenersOptions<?> getListeners() {
+        return listeners;
+    }
+
+    public @org.jspecify.annotations.NonNull J setListeners(AgChartListenersOptions<?> listeners) {
+        this.listeners = listeners;
+        return (J) this;
+    }
+
+    public AgChartFormatterOptions<?> getFormatter() {
+        return formatter;
+    }
+
+    public @org.jspecify.annotations.NonNull J setFormatter(AgChartFormatterOptions<?> formatter) {
+        this.formatter = formatter;
+        return (J) this;
+    }
+
+    public AgChartContainerOptions<?> getContainer() {
+        return container;
+    }
+
+    public @org.jspecify.annotations.NonNull J setContainer(AgChartContainerOptions<?> container) {
+        this.container = container;
+        return (J) this;
+    }
+
+    public AgChartDataOptions<?> getData() {
+        return data;
+    }
+
+    public @org.jspecify.annotations.NonNull J setData(AgChartDataOptions<?> data) {
+        this.data = data;
+        return (J) this;
+    }
+
+    public AgChartAnnotationsOptions<?> getAnnotations() {
+        return annotations;
+    }
+
+    public @org.jspecify.annotations.NonNull J setAnnotations(AgChartAnnotationsOptions<?> annotations) {
+        this.annotations = annotations;
+        return (J) this;
+    }
+
+    public AgChartInitialStateOptions<?> getInitialState() {
+        return initialState;
+    }
+
+    public @org.jspecify.annotations.NonNull J setInitialState(AgChartInitialStateOptions<?> initialState) {
+        this.initialState = initialState;
+        return (J) this;
+    }
+
+    public AgChartMiscOptions<?> getMisc() {
+        return misc;
+    }
+
+    public @org.jspecify.annotations.NonNull J setMisc(AgChartMiscOptions<?> misc) {
+        this.misc = misc;
+        return (J) this;
+    }
 }

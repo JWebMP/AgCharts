@@ -6,7 +6,7 @@ import java.util.Date;
 
 /**
  * Unit Time Axis options - allocates a band per unit (e.g., per day/month).
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgUnitTimeAxisOptions<J extends AgUnitTimeAxisOptions<J>> extends AgAxisBaseOptions<J> {
@@ -21,8 +21,8 @@ public class AgUnitTimeAxisOptions<J extends AgUnitTimeAxisOptions<J>> extends A
     private AgTimeAxisParentLevel<?> parentLevel;
 
     // Banded axis padding options (like category axes)
-    private Double paddingInner;      // Ratio 0..1
-    private Double paddingOuter;      // Ratio 0..1
+    private Double paddingInner; // Ratio 0..1
+    private Double paddingOuter; // Ratio 0..1
     private Double groupPaddingInner; // Ratio 0..1
     private AgBandHighlightOptions<?> bandHighlight;
 

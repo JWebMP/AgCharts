@@ -5,7 +5,7 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
 /**
  * Image fill configuration. type should be 'image'.
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgImageFill<J extends AgImageFill<J>> extends JavaScriptPart<J> {
@@ -19,6 +19,7 @@ public class AgImageFill<J extends AgImageFill<J>> extends JavaScriptPart<J> {
 
     /** Explicit target width/height for the image rendering (pixels). */
     private Integer width;
+
     private Integer height;
 
     /** Repeat tiling option: 'repeat', 'repeat-x', 'repeat-y', 'no-repeat'. */

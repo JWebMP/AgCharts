@@ -12,14 +12,13 @@ import java.util.List;
  * Provides an easy way to instantiate a chart with a single Pie series, similar
  * to other ChartJS-style convenience wrappers. You can still override getInitialOptions()
  * if you need to customise legend, tooltip, theme, etc.
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
-public class AgPieChart<J extends AgPieChart<J>> extends AgChart<J>
-{
+public class AgPieChart<J extends AgPieChart<J>> extends AgChart<J> {
     private final String angleKey;
     private String legendItemKey; // optional
     private String calloutLabelKey; // optional
-    private String sectorLabelKey;  // optional
+    private String sectorLabelKey; // optional
 
     private String angleName;
     private String calloutLabelName;
@@ -27,62 +26,53 @@ public class AgPieChart<J extends AgPieChart<J>> extends AgChart<J>
 
     private List<?> data; // optional data attached to the series
 
-    public AgPieChart(String id, String angleKey)
-    {
+    public AgPieChart(String id, String angleKey) {
         super(id);
         this.angleKey = angleKey;
     }
 
-    public @org.jspecify.annotations.NonNull J setLegendItemKey(String legendItemKey)
-    {
+    public @org.jspecify.annotations.NonNull J setLegendItemKey(String legendItemKey) {
         this.legendItemKey = legendItemKey;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setCalloutLabelKey(String calloutLabelKey)
-    {
+    public @org.jspecify.annotations.NonNull J setCalloutLabelKey(String calloutLabelKey) {
         this.calloutLabelKey = calloutLabelKey;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setSectorLabelKey(String sectorLabelKey)
-    {
+    public @org.jspecify.annotations.NonNull J setSectorLabelKey(String sectorLabelKey) {
         this.sectorLabelKey = sectorLabelKey;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setAngleName(String angleName)
-    {
+    public @org.jspecify.annotations.NonNull J setAngleName(String angleName) {
         this.angleName = angleName;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setCalloutLabelName(String calloutLabelName)
-    {
+    public @org.jspecify.annotations.NonNull J setCalloutLabelName(String calloutLabelName) {
         this.calloutLabelName = calloutLabelName;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setSectorLabelName(String sectorLabelName)
-    {
+    public @org.jspecify.annotations.NonNull J setSectorLabelName(String sectorLabelName) {
         this.sectorLabelName = sectorLabelName;
         return (J) this;
     }
 
     /** Optional: attach data directly to the series. */
-    public @org.jspecify.annotations.NonNull J setData(List<?> data)
-    {
+    public @org.jspecify.annotations.NonNull J setData(List<?> data) {
         this.data = data;
         return (J) this;
     }
 
     @Override
-    public Uni<AgChartOptions<?>> getInitialOptions(com.jwebmp.core.base.ajax.AjaxCall<?> call, com.jwebmp.core.base.ajax.AjaxResponse<?> response)
-    {
+    public Uni<AgChartOptions<?>> getInitialOptions(
+            com.jwebmp.core.base.ajax.AjaxCall<?> call, com.jwebmp.core.base.ajax.AjaxResponse<?> response) {
         return Uni.createFrom().item(() -> {
-            AgPieSeriesOptions<?> pie = new AgPieSeriesOptions<>()
-                    .setAngleKey(angleKey)
-                    .setShowInLegend(true);
+            AgPieSeriesOptions<?> pie =
+                    new AgPieSeriesOptions<>().setAngleKey(angleKey).setShowInLegend(true);
             if (legendItemKey != null) pie.setLegendItemKey(legendItemKey);
             if (calloutLabelKey != null) pie.setCalloutLabelKey(calloutLabelKey);
             if (sectorLabelKey != null) pie.setSectorLabelKey(sectorLabelKey);
@@ -91,8 +81,7 @@ public class AgPieChart<J extends AgPieChart<J>> extends AgChart<J>
             if (sectorLabelName != null) pie.setSectorLabelName(sectorLabelName);
             if (data != null) pie.setData(data);
 
-            return new AgChartOptions<>()
-                    .setSeries(java.util.List.of(pie));
+            return new AgChartOptions<>().setSeries(java.util.List.of(pie));
         });
     }
 }

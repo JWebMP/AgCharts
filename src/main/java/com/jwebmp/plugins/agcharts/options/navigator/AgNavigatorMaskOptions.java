@@ -5,21 +5,38 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
 /**
  * Options for the Navigator's visible range mask.
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AgNavigatorMaskOptions<J extends AgNavigatorMaskOptions<J>> extends JavaScriptPart<J>
-{
+public class AgNavigatorMaskOptions<J extends AgNavigatorMaskOptions<J>> extends JavaScriptPart<J> {
     private String fill;
     private Double fillOpacity;
     private Integer strokeWidth;
 
-    public String getFill() { return fill; }
-    public @org.jspecify.annotations.NonNull J setFill(String fill) { this.fill = fill; return (J) this; }
+    public String getFill() {
+        return fill;
+    }
 
-    public Double getFillOpacity() { return fillOpacity; }
-    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity) { this.fillOpacity = fillOpacity; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setFill(String fill) {
+        this.fill = fill;
+        return (J) this;
+    }
 
-    public Integer getStrokeWidth() { return strokeWidth; }
-    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth) { this.strokeWidth = strokeWidth; return (J) this; }
+    public Double getFillOpacity() {
+        return fillOpacity;
+    }
+
+    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity) {
+        this.fillOpacity = fillOpacity;
+        return (J) this;
+    }
+
+    public Integer getStrokeWidth() {
+        return strokeWidth;
+    }
+
+    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth) {
+        this.strokeWidth = strokeWidth;
+        return (J) this;
+    }
 }

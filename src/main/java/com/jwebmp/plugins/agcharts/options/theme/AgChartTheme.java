@@ -5,7 +5,7 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
 /**
  * Chart theme options wrapper with support for baseTheme, palette, params and overrides.
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgChartTheme<J extends AgChartTheme<J>> extends JavaScriptPart<J> {
@@ -22,18 +22,44 @@ public class AgChartTheme<J extends AgChartTheme<J>> extends JavaScriptPart<J> {
     private AgChartThemeOverrides<?> overrides;
 
     // --- getters/setters ---
-    public Object getBaseTheme() { return baseTheme; }
+    public Object getBaseTheme() {
+        return baseTheme;
+    }
     /** Set baseTheme using a string (e.g., "ag-vivid"). */
-    public @org.jspecify.annotations.NonNull J setBaseTheme(String baseTheme) { this.baseTheme = baseTheme; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setBaseTheme(String baseTheme) {
+        this.baseTheme = baseTheme;
+        return (J) this;
+    }
     /** Set baseTheme using an enum value. */
-    public @org.jspecify.annotations.NonNull J setBaseTheme(AgChartThemeName baseTheme) { this.baseTheme = baseTheme != null ? baseTheme.toString() : null; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setBaseTheme(AgChartThemeName baseTheme) {
+        this.baseTheme = baseTheme != null ? baseTheme.toString() : null;
+        return (J) this;
+    }
 
-    public AgChartThemePalette<?> getPalette() { return palette; }
-    public @org.jspecify.annotations.NonNull J setPalette(AgChartThemePalette<?> palette) { this.palette = palette; return (J) this; }
+    public AgChartThemePalette<?> getPalette() {
+        return palette;
+    }
 
-    public AgChartThemeParams<?> getParams() { return params; }
-    public @org.jspecify.annotations.NonNull J setParams(AgChartThemeParams<?> params) { this.params = params; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setPalette(AgChartThemePalette<?> palette) {
+        this.palette = palette;
+        return (J) this;
+    }
 
-    public AgChartThemeOverrides<?> getOverrides() { return overrides; }
-    public @org.jspecify.annotations.NonNull J setOverrides(AgChartThemeOverrides<?> overrides) { this.overrides = overrides; return (J) this; }
+    public AgChartThemeParams<?> getParams() {
+        return params;
+    }
+
+    public @org.jspecify.annotations.NonNull J setParams(AgChartThemeParams<?> params) {
+        this.params = params;
+        return (J) this;
+    }
+
+    public AgChartThemeOverrides<?> getOverrides() {
+        return overrides;
+    }
+
+    public @org.jspecify.annotations.NonNull J setOverrides(AgChartThemeOverrides<?> overrides) {
+        this.overrides = overrides;
+        return (J) this;
+    }
 }

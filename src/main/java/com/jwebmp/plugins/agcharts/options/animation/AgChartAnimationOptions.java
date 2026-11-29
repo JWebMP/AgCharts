@@ -5,18 +5,18 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
 /**
  * Chart-level animation options for AG Charts 12.2.0.
- * 
+ *
  * Controls animation duration, easing, and behavior across chart updates and initial rendering.
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgChartAnimationOptions<J extends AgChartAnimationOptions<J>> extends JavaScriptPart<J> {
     /** Enable/disable all animations. */
     private Boolean enabled;
-    
+
     /** Duration of animations in milliseconds. */
     private Integer duration;
-    
+
     /** Easing function name (e.g., "easeInOut", "linear"). */
     private String easing;
 

@@ -18,8 +18,7 @@ public class AgTimeInterval {
     /** Optional anchor date for aligning intervals (e.g., start week on Monday). */
     private Date epoch;
 
-    public AgTimeInterval() {
-    }
+    public AgTimeInterval() {}
 
     public AgTimeInterval(AgTimeIntervalUnit unit) {
         this.unit = unit;

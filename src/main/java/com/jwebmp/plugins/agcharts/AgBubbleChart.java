@@ -10,10 +10,9 @@ import java.util.List;
  * Convenience Bubble Chart component.
  *
  * Provides an easy way to instantiate a chart with a single Bubble series.
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
-public class AgBubbleChart<J extends AgBubbleChart<J>> extends AgChart<J>
-{
+public class AgBubbleChart<J extends AgBubbleChart<J>> extends AgChart<J> {
     private final String xKey;
     private final String yKey;
     private final String sizeKey;
@@ -23,8 +22,7 @@ public class AgBubbleChart<J extends AgBubbleChart<J>> extends AgChart<J>
     private String sizeName;
     private List<?> data; // optional data attached to the series
 
-    public AgBubbleChart(String id, String xKey, String yKey, String sizeKey)
-    {
+    public AgBubbleChart(String id, String xKey, String yKey, String sizeKey) {
         super(id);
         this.xKey = xKey;
         this.yKey = yKey;
@@ -32,33 +30,29 @@ public class AgBubbleChart<J extends AgBubbleChart<J>> extends AgChart<J>
     }
 
     /** Optional: attach data directly to the series. */
-    public @org.jspecify.annotations.NonNull J setData(List<?> data)
-    {
+    public @org.jspecify.annotations.NonNull J setData(List<?> data) {
         this.data = data;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setXName(String xName)
-    {
+    public @org.jspecify.annotations.NonNull J setXName(String xName) {
         this.xName = xName;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setYName(String yName)
-    {
+    public @org.jspecify.annotations.NonNull J setYName(String yName) {
         this.yName = yName;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setSizeName(String sizeName)
-    {
+    public @org.jspecify.annotations.NonNull J setSizeName(String sizeName) {
         this.sizeName = sizeName;
         return (J) this;
     }
 
     @Override
-    public io.smallrye.mutiny.Uni<AgChartOptions<?>> getInitialOptions(com.jwebmp.core.base.ajax.AjaxCall<?> call, com.jwebmp.core.base.ajax.AjaxResponse<?> response)
-    {
+    public io.smallrye.mutiny.Uni<AgChartOptions<?>> getInitialOptions(
+            com.jwebmp.core.base.ajax.AjaxCall<?> call, com.jwebmp.core.base.ajax.AjaxResponse<?> response) {
         return io.smallrye.mutiny.Uni.createFrom().item(() -> {
             AgBubbleSeriesOptions<?> bubble = new AgBubbleSeriesOptions<>()
                     .setXKey(xKey)
@@ -70,8 +64,7 @@ public class AgBubbleChart<J extends AgBubbleChart<J>> extends AgChart<J>
             if (sizeName != null) bubble.setSizeName(sizeName);
             if (data != null) bubble.setData(data);
 
-            return new AgChartOptions<>()
-                    .setSeries(java.util.List.of(bubble));
+            return new AgChartOptions<>().setSeries(java.util.List.of(bubble));
         });
     }
 }

@@ -5,15 +5,15 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
 /**
  * Chart-level ranges options for AG Charts 12.2.0.
- * 
+ *
  * Defines range buttons and selectors for axis/data filtering and selection UI.
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgChartRangesOptions<J extends AgChartRangesOptions<J>> extends JavaScriptPart<J> {
     /** Enable/disable range selection UI. */
     private Boolean enabled;
-    
+
     /** Preset range buttons (e.g., "1w", "1m", "3m", "1y", "all"). */
     private Object presets;
 

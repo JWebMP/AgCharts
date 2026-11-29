@@ -5,7 +5,7 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
 /**
  * Callout line options for Donut series labels.
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgDonutSeriesCalloutOptions<J extends AgDonutSeriesCalloutOptions<J>> extends JavaScriptPart<J> {
@@ -13,12 +13,30 @@ public class AgDonutSeriesCalloutOptions<J extends AgDonutSeriesCalloutOptions<J
     private Integer length;
     private Integer strokeWidth;
 
-    public String getColors() { return colors; }
-    public @org.jspecify.annotations.NonNull J setColors(String colors) { this.colors = colors; return (J) this; }
+    public String getColors() {
+        return colors;
+    }
 
-    public Integer getLength() { return length; }
-    public @org.jspecify.annotations.NonNull J setLength(Integer length) { this.length = length; return (J) this; }
+    public @org.jspecify.annotations.NonNull J setColors(String colors) {
+        this.colors = colors;
+        return (J) this;
+    }
 
-    public Integer getStrokeWidth() { return strokeWidth; }
-    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth) { this.strokeWidth = strokeWidth; return (J) this; }
+    public Integer getLength() {
+        return length;
+    }
+
+    public @org.jspecify.annotations.NonNull J setLength(Integer length) {
+        this.length = length;
+        return (J) this;
+    }
+
+    public Integer getStrokeWidth() {
+        return strokeWidth;
+    }
+
+    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth) {
+        this.strokeWidth = strokeWidth;
+        return (J) this;
+    }
 }

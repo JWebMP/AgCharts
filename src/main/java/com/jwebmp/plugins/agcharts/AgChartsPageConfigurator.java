@@ -28,38 +28,33 @@ import jakarta.validation.constraints.NotNull;
         pluginArtifactId = "agcharts",
         pluginModuleName = "com.jwebmp.plugins.agcharts",
         pluginLastUpdatedDate = "2025-12-02",
-        pluginStatus = PluginStatus.Released
-)
-
+        pluginStatus = PluginStatus.Released)
 @TsDependency(value = "ag-charts-community", version = "^13.0.0")
 @TsDependency(value = "ag-charts-enterprise", version = "^13.0.0")
 @TsDependency(value = "ag-charts-angular", version = "^13.0.0")
 @TsDependency(value = "ag-charts-locale", version = "^13.0.0")
-public class AgChartsPageConfigurator implements IPageConfigurator<AgChartsPageConfigurator>, com.jwebmp.core.base.angular.client.services.TypescriptIndexPageConfigurator<AgChartsPageConfigurator>
-{
+public class AgChartsPageConfigurator
+        implements IPageConfigurator<AgChartsPageConfigurator>,
+                com.jwebmp.core.base.angular.client.services.TypescriptIndexPageConfigurator<AgChartsPageConfigurator> {
     private static boolean enabled = true;
 
-    public static boolean isEnabled()
-    {
+    public static boolean isEnabled() {
         return enabled;
     }
 
-    public static void setEnabled(boolean mustEnable)
-    {
+    public static void setEnabled(boolean mustEnable) {
         enabled = mustEnable;
     }
 
     @NotNull
     @Override
-    public IPage<?> configure(IPage<?> page)
-    {
+    public IPage<?> configure(IPage<?> page) {
         // Angular handles resource loading via dependencies
         return page;
     }
 
     @Override
-    public boolean enabled()
-    {
+    public boolean enabled() {
         return enabled;
     }
 }

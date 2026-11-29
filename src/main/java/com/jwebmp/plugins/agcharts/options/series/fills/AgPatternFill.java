@@ -6,7 +6,7 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 /**
  * Pattern fill configuration supporting stock patterns or custom SVG path.
  * type should be 'pattern'.
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgPatternFill<J extends AgPatternFill<J>> extends JavaScriptPart<J> {

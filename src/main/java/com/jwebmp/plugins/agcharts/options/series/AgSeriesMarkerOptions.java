@@ -12,7 +12,7 @@ import java.util.List;
 
 /**
  * Marker options with per-item itemStyler support and full API coverage.
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgSeriesMarkerOptions<J extends AgSeriesMarkerOptions<J>> extends JavaScriptPart<J> {
@@ -37,12 +37,14 @@ public class AgSeriesMarkerOptions<J extends AgSeriesMarkerOptions<J>> extends J
 
     /** Stroke color and width. */
     private String stroke;
+
     private Integer strokeWidth;
     /** Opacity of stroke color (0..1). */
     private Double strokeOpacity;
 
     /** Dash pattern and offset for marker stroke. */
     private List<Integer> lineDash;
+
     private Integer lineDashOffset;
 
     /** Per-item marker styler: function(params){ return { fill: ..., size: ... }; } */

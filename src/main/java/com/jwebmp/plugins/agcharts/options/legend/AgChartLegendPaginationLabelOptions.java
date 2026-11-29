@@ -5,10 +5,11 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
 /**
  * Label style for legend pagination.
-  * @param <J> the self-referencing generic type
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AgChartLegendPaginationLabelOptions<J extends AgChartLegendPaginationLabelOptions<J>> extends JavaScriptPart<J> {
+public class AgChartLegendPaginationLabelOptions<J extends AgChartLegendPaginationLabelOptions<J>>
+        extends JavaScriptPart<J> {
     private Integer fontSize;
     private String fontFamily;
     private String fontWeight;
