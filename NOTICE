@@ -12,5 +12,7 @@ under its own licence.
   ag-charts-enterprise - Commercial - https://www.ag-grid.com/charts/
   ag-charts-locale - MIT - https://www.ag-grid.com/charts/
 
-Licence of the following libraries must be confirmed or obtained separately before use:
-  ag-charts-enterprise (Commercial)
+Commercial licence required for ag-charts-enterprise:
+  ag-charts-enterprise is proprietary software of AG Grid Ltd, not covered by the Apache License of
+  this plugin, and not redistributed here. Enterprise features require a licence from AG Grid Ltd
+  (https://www.ag-grid.com/license-pricing/); without a key they run in evaluation mode.
