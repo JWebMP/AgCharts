@@ -9,9 +9,11 @@ import java.util.Date;
  * Example: { unit: 'day', step: 2, epoch: new Date('2024-01-01') }.
  *
  * Backwards compatibility: legacy "count" maps to "step".
+ *
+ * @param <J> the self-referencing generic type
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AgTimeInterval {
+public class AgTimeInterval<J extends AgTimeInterval<J>> {
     private AgTimeIntervalUnit unit;
     /** Multiple of the unit to use (a.k.a. legacy "count"). */
     private Integer step; // optional, defaults to 1 in runtime
@@ -33,27 +35,27 @@ public class AgTimeInterval {
         return unit;
     }
 
-    public AgTimeInterval setUnit(AgTimeIntervalUnit unit) {
+    public @org.jspecify.annotations.NonNull J setUnit(AgTimeIntervalUnit unit) {
         this.unit = unit;
-        return this;
+        return (J) this;
     }
 
     public Integer getStep() {
         return step;
     }
 
-    public AgTimeInterval setStep(Integer step) {
+    public @org.jspecify.annotations.NonNull J setStep(Integer step) {
         this.step = step;
-        return this;
+        return (J) this;
     }
 
     public Date getEpoch() {
         return epoch;
     }
 
-    public AgTimeInterval setEpoch(Date epoch) {
+    public @org.jspecify.annotations.NonNull J setEpoch(Date epoch) {
         this.epoch = epoch;
-        return this;
+        return (J) this;
     }
 
     // --- Backward-compatibility helpers for legacy "count" naming ---
@@ -61,8 +63,8 @@ public class AgTimeInterval {
         return step;
     }
 
-    public AgTimeInterval setCount(Integer count) {
+    public @org.jspecify.annotations.NonNull J setCount(Integer count) {
         this.step = count;
-        return this;
+        return (J) this;
     }
 }

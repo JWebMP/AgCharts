@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.agcharts.options.series;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonRawValue;
@@ -66,11 +67,10 @@ public class AgScatterSeriesOptions<J extends AgScatterSeriesOptions<J>> extends
     // --- Marker-like styling directly on series (for convenience) ---
     private Integer size; // marker size
     /** Marker shape name (e.g., 'circle') OR custom shape function. */
-    @JsonProperty("shape")
+    @JsonIgnore
     private String shapeName;
 
-    @JsonProperty("shape")
-    @JsonRawValue
+    @JsonIgnore
     private String shapeFunction;
 
     private Object fill; // CSS color or fill object (gradient/pattern/image)
@@ -378,5 +378,24 @@ public class AgScatterSeriesOptions<J extends AgScatterSeriesOptions<J>> extends
     public @org.jspecify.annotations.NonNull J setLineDashOffset(Integer lineDashOffset) {
         this.lineDashOffset = lineDashOffset;
         return (J) this;
+    }
+
+    /**
+     * Serialises the single upstream <code>shape</code> property: the custom shape function is emitted unquoted
+     * when present, otherwise the built-in shape name is emitted as a JSON string. Both Java fields cannot be
+     * mapped to the same JSON property directly (Jackson rejects duplicate property mappings).
+     *
+     * @return the raw JSON value for <code>shape</code>, or null when neither is set
+     */
+    @JsonProperty("shape")
+    @JsonRawValue
+    private String shapeJson() {
+        if (shapeFunction != null) {
+            return shapeFunction;
+        }
+        if (shapeName != null) {
+            return "\"" + shapeName.replace("\\", "\\\\").replace("\"", "\\\"") + "\"";
+        }
+        return null;
     }
 }

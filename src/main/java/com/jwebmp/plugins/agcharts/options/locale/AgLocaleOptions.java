@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.agcharts.options.locale;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonRawValue;
@@ -22,14 +23,13 @@ public class AgLocaleOptions<J extends AgLocaleOptions<J>> extends JavaScriptPar
     /**
      * Locale text as a Java Map which serializes to an object of key/value pairs.
      */
-    @JsonProperty("localeText")
+    @JsonIgnore
     private Map<String, String> localeTextMap;
 
     /**
      * Locale text as a raw JS reference (e.g., AG_CHARTS_LOCALE_EN_US), serialized without quotes.
      */
-    @JsonProperty("localeText")
-    @JsonRawValue
+    @JsonIgnore
     private String localeTextJs;
 
     /**
@@ -79,5 +79,57 @@ public class AgLocaleOptions<J extends AgLocaleOptions<J>> extends JavaScriptPar
     public @org.jspecify.annotations.NonNull J setGetLocaleText(String getLocaleText) {
         this.getLocaleText = getLocaleText;
         return (J) this;
+    }
+
+    /**
+     * Serialises the single upstream <code>localeText</code> property: the raw JS reference is emitted unquoted
+     * when present, otherwise the key/value map is emitted as a JSON object. Both Java fields cannot be mapped
+     * to the same JSON property directly (Jackson rejects duplicate property mappings).
+     *
+     * @return the raw JSON value for <code>localeText</code>, or null when neither is set
+     */
+    @JsonProperty("localeText")
+    @JsonRawValue
+    private String localeTextJson() {
+        if (localeTextJs != null) {
+            return localeTextJs;
+        }
+        if (localeTextMap != null) {
+            StringBuilder sb = new StringBuilder("{");
+            boolean first = true;
+            for (Map.Entry<String, String> e : localeTextMap.entrySet()) {
+                if (!first) {
+                    sb.append(',');
+                }
+                first = false;
+                sb.append(quote(e.getKey())).append(':').append(quote(e.getValue()));
+            }
+            return sb.append('}').toString();
+        }
+        return null;
+    }
+
+    private static String quote(String s) {
+        if (s == null) {
+            return "null";
+        }
+        StringBuilder sb = new StringBuilder("\"");
+        for (char c : s.toCharArray()) {
+            switch (c) {
+                case '\\' -> sb.append("\\\\");
+                case '"' -> sb.append("\\\"");
+                case '\n' -> sb.append("\\n");
+                case '\r' -> sb.append("\\r");
+                case '\t' -> sb.append("\\t");
+                default -> {
+                    if (c < 0x20) {
+                        sb.append(String.format("\\u%04x", (int) c));
+                    } else {
+                        sb.append(c);
+                    }
+                }
+            }
+        }
+        return sb.append('"').toString();
     }
 }

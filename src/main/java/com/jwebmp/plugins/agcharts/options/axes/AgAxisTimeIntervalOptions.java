@@ -39,7 +39,7 @@ public class AgAxisTimeIntervalOptions<J extends AgAxisTimeIntervalOptions<J>> e
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setStep(AgTimeInterval interval) {
+    public @org.jspecify.annotations.NonNull J setStep(AgTimeInterval<?> interval) {
         this.step = interval;
         return (J) this;
     }

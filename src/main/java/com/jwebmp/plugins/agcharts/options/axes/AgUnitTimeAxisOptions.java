@@ -66,7 +66,7 @@ public class AgUnitTimeAxisOptions<J extends AgUnitTimeAxisOptions<J>> extends A
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setUnit(AgTimeInterval unit) {
+    public @org.jspecify.annotations.NonNull J setUnit(AgTimeInterval<?> unit) {
         this.unit = unit;
         return (J) this;
     }

@@ -9,14 +9,14 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript)
 
 <!-- Tech icons row -->
-![AG Charts](https://img.shields.io/badge/AG_Charts-13.1.0-0084FF)
+![AG Charts](https://img.shields.io/badge/AG_Charts-14.3.0-0084FF)
 ![JWebMP](https://img.shields.io/badge/JWebMP-2.0-0A7)
 
-Enterprise-grade charting library integration for JWebMP with Angular 21. Provides CRTP-based fluent Java API for AG Charts 13.1.0 with full TypeScript type generation, reactive data binding, and server-side chart configuration.
+Enterprise-grade charting library integration for JWebMP with Angular 22. Provides CRTP-based fluent Java API for AG Charts 14.3.0 with full TypeScript type generation, reactive data binding, and server-side chart configuration.
 
-Built on [AG Charts 13.1.0](https://charts.ag-grid.com/) · [Angular 21](https://angular.dev/) · [JWebMP Core](https://jwebmp.com/) · JPMS module `com.jwebmp.plugins.agcharts` · Java 25+
+Built on [AG Charts 14.3.0](https://charts.ag-grid.com/) · [Angular 22](https://angular.dev/) · [JWebMP Core](https://jwebmp.com/) · JPMS module `com.jwebmp.plugins.agcharts` · Java 25+
 
-**Version: 13.1.0** — Full AG Charts 13.1.0 API compliance with 38/38 chart options implemented.
+**Version: 14.3.0** — Full AG Charts 14.3.0 API compliance with 38/38 chart options implemented.
 
 ## 📦 Installation
 
@@ -43,17 +43,17 @@ The plugin automatically includes AG Charts dependencies:
 ```json
 {
   "dependencies": {
-    "ag-charts-angular": "^13.1.0",
-    "ag-charts-community": "^13.1.0"
+    "ag-charts-angular": "^14.3.0",
+    "ag-charts-community": "^14.3.0"
   }
 }
 ```
 
 ## ✨ Features
 
-- **Complete AG Charts 13.1.0 API** — All 38 official chart options implemented with type-safe Java models
+- **Complete AG Charts 14.3.0 API** — All 38 official chart options implemented with type-safe Java models
 - **CRTP Fluent Builders** — Type-safe, self-referencing fluent setters for intuitive chart configuration
-- **Angular 21 Integration** — Seamless integration with Angular components via JWebMP annotations
+- **Angular 22 Integration** — Seamless integration with Angular components via JWebMP annotations
 - **TypeScript Type Generation** — Automatic TypeScript interface generation from Java models
 - **Reactive Data Binding** — Real-time chart updates via Angular data bindings and observables
 - **Server-Side Configuration** — Define charts in Java with automatic client-side rendering
@@ -153,9 +153,9 @@ AgChartOptions<MyComponent> options = new AgChartOptions<>(this)
 
 ## 📐 Architecture
 
-### AG Charts 13.1.0 Options — Complete Implementation ✅
+### AG Charts 14.3.0 Options — Complete Implementation ✅
 
-All 38 official AG Charts 13.1.0 options are implemented:
+All 38 official AG Charts 14.3.0 options are implemented:
 
 #### Core Chart Elements (19 options)
 
@@ -259,7 +259,7 @@ AgChartOptions<MyComponent> options = new AgChartOptions<>(this)
                            │ Compilation
                            ▼
 ┌─────────────────────────────────────────────────────────────┐
-│              Angular 21 Application (TypeScript)             │
+│              Angular 22 Application (TypeScript)             │
 │                                                              │
 │  ┌─────────────────────────────────────────────────────┐   │
 │  │    chart-component.component.ts                      │   │
@@ -587,7 +587,7 @@ com.jwebmp.plugins.agcharts
 
 **Solutions**:
 - Regenerate TypeScript with `mvn clean compile`
-- Verify AG Charts version matches plugin version (13.1.0)
+- Verify AG Charts version matches plugin version (14.3.0)
 - Check that all required fields are set on options objects
 - Use fluent setters consistently (don't mix with direct field access)
 
@@ -638,6 +638,6 @@ Issues and pull requests are welcome.
 
 ---
 
-**JWebMP AG Charts** — Enterprise-grade charting for Java web applications with Angular 21.
+**JWebMP AG Charts** — Enterprise-grade charting for Java web applications with Angular 22.
 
-Built with ❤️ using Java 25+, AG Charts 13.1.0, Angular 21, and JPMS.
+Built with ❤️ using Java 25+, AG Charts 14.3.0, Angular 22, and JPMS.
