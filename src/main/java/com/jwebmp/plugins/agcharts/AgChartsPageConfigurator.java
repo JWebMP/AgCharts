@@ -1,5 +1,7 @@
 package com.jwebmp.plugins.agcharts;
 
+import com.jwebmp.core.base.angular.client.annotations.boot.NgBootConstructorBody;
+import com.jwebmp.core.base.angular.client.annotations.boot.NgBootImportReference;
 import com.jwebmp.core.base.angular.client.annotations.typescript.TsDependency;
 import com.jwebmp.core.plugins.PluginInformation;
 import com.jwebmp.core.plugins.PluginStatus;
@@ -14,6 +16,10 @@ import jakarta.validation.constraints.NotNull;
  * <code>ag-charts-angular</code>, <code>ag-charts-locale</code>). The commercial
  * <code>ag-charts-enterprise</code> package is contributed solely by the separate
  * <code>agcharts-enterprise</code> module, so applications that only use this module never install it.</p>
+ *
+ * <p>Since AG Charts 13 the library has no built-in features: <code>AgCharts.create</code> (which <code>ag-charts-angular</code>
+ * calls for every <code>&lt;ag-charts&gt;</code>) throws "No modules have been registered" until modules are registered. The boot
+ * statement below registers <code>AllCommunityModule</code> once at application start, so every chart type of this module works.</p>
  */
 @PluginInformation(
         pluginName = "AG Charts",
@@ -34,6 +40,9 @@ import jakarta.validation.constraints.NotNull;
         pluginModuleName = "com.jwebmp.plugins.agcharts",
         pluginLastUpdatedDate = "2026-12-09",
         pluginStatus = PluginStatus.Released)
+@NgBootImportReference(value = "AllCommunityModule", reference = "ag-charts-community")
+@NgBootImportReference(value = "ModuleRegistry", reference = "ag-charts-community")
+@NgBootConstructorBody("ModuleRegistry.registerModules([AllCommunityModule]);")
 @TsDependency(value = "ag-charts-community", version = "^14.3.0")
 @TsDependency(value = "ag-charts-angular", version = "^14.3.0")
 @TsDependency(value = "ag-charts-locale", version = "^14.3.0")

@@ -1,6 +1,7 @@
 package com.jwebmp.plugins.agcharts.options;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonRawValue;
@@ -87,6 +88,7 @@ public class AgChartOptions<J extends AgChartOptions<J>> extends JavaScriptPart<
     private AgChartListenersOptions<?> listeners;
     private AgChartFormatterOptions<?> formatter;
     private AgChartContainerOptions<?> container;
+    @JsonIgnore
     private AgChartDataOptions<?> data;
     private AgChartAnnotationsOptions<?> annotations;
     private AgChartInitialStateOptions<?> initialState;
@@ -388,6 +390,15 @@ public class AgChartOptions<J extends AgChartOptions<J>> extends JavaScriptPart<
     public @org.jspecify.annotations.NonNull J setContainer(AgChartContainerOptions<?> container) {
         this.container = container;
         return (J) this;
+    }
+
+    /**
+     * The chart-level {@code data} option is the data array itself. Serialising the {@link AgChartDataOptions} object would
+     * emit {@code {"value": [...]}}, which AG Charts rejects ("expecting an array, ignoring"), so the array is emitted instead.
+     */
+    @JsonProperty("data")
+    private List<?> dataForSerialisation() {
+        return data == null || data.getValue() == null ? null : data.getValue();
     }
 
     public AgChartDataOptions<?> getData() {
