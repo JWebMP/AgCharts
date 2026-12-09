@@ -40,9 +40,10 @@ import jakarta.validation.constraints.NotNull;
         pluginModuleName = "com.jwebmp.plugins.agcharts",
         pluginLastUpdatedDate = "2026-12-09",
         pluginStatus = PluginStatus.Released)
-@NgBootImportReference(value = "AllCommunityModule", reference = "ag-charts-community")
-@NgBootImportReference(value = "ModuleRegistry", reference = "ag-charts-community")
-@NgBootConstructorBody("ModuleRegistry.registerModules([AllCommunityModule]);")
+// aliased: AG Grid registers its own AllCommunityModule/ModuleRegistry from ag-grid-community in the same boot file
+@NgBootImportReference(value = "AllCommunityModule as AgChartsAllCommunityModule", reference = "ag-charts-community")
+@NgBootImportReference(value = "ModuleRegistry as AgChartsModuleRegistry", reference = "ag-charts-community")
+@NgBootConstructorBody("AgChartsModuleRegistry.registerModules([AgChartsAllCommunityModule]);")
 @TsDependency(value = "ag-charts-community", version = "^14.3.0")
 @TsDependency(value = "ag-charts-angular", version = "^14.3.0")
 @TsDependency(value = "ag-charts-locale", version = "^14.3.0")

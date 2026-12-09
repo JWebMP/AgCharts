@@ -43,10 +43,10 @@ class ChartLevelDataTest {
     @Test
     void pageConfiguratorRegistersTheCommunityModulesAtBoot() {
         var imports = AgChartsPageConfigurator.class.getAnnotationsByType(NgBootImportReference.class);
-        assertTrue(java.util.Arrays.stream(imports).anyMatch(i -> i.value().equals("AllCommunityModule") && i.reference().equals("ag-charts-community")));
-        assertTrue(java.util.Arrays.stream(imports).anyMatch(i -> i.value().equals("ModuleRegistry") && i.reference().equals("ag-charts-community")));
+        assertTrue(java.util.Arrays.stream(imports).anyMatch(i -> i.value().equals("AllCommunityModule as AgChartsAllCommunityModule") && i.reference().equals("ag-charts-community")));
+        assertTrue(java.util.Arrays.stream(imports).anyMatch(i -> i.value().equals("ModuleRegistry as AgChartsModuleRegistry") && i.reference().equals("ag-charts-community")));
         var boot = AgChartsPageConfigurator.class.getAnnotationsByType(NgBootConstructorBody.class);
         assertEquals(1, boot.length);
-        assertEquals("ModuleRegistry.registerModules([AllCommunityModule]);", boot[0].value());
+        assertEquals("AgChartsModuleRegistry.registerModules([AgChartsAllCommunityModule]);", boot[0].value());
     }
 }

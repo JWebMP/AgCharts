@@ -130,7 +130,7 @@ class AgChartsBrowserFixtureTest {
         }
         // ag-charts-angular's AgCharts component creates its chart with the AgCharts facade of the community package
         module.append("import { AgCharts } from 'ag-charts-community';\nwindow.AgCharts = AgCharts;\nwindow.agChartsReady = true;\n</script>\n");
-        assertTrue(module.toString().contains("ModuleRegistry.registerModules([AllCommunityModule]);"), module.toString());
+        assertTrue(module.toString().contains("AgChartsModuleRegistry.registerModules([AgChartsAllCommunityModule]);"), module.toString());
 
         String html = page.toString(true);
         assertTrue(html.indexOf("</head>") > 0 && html.indexOf("</head>") < html.indexOf("<body"), "head must precede the body: " + html);
